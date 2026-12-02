@@ -356,6 +356,9 @@
   .task-add-btn:active{transform:scale(.96)}
 
   .note{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  /* 빈 체크리스트 안내 — JS로 항목이 생기면(has-items) 숨김 */
+  .list-hint{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  .tasks.has-items ~ .list-hint{display:none}
   .tip{
     margin:2px 0 0;
     padding:10px 12px;
@@ -1098,6 +1101,20 @@
 
       <article class="card">
         <div class="card-head">
+          <span class="card-ico" aria-hidden="true">📚</span>
+          <div>
+            <h3>육아 서적 리스트</h3>
+            <p class="card-sub">읽을 책 · 읽은 책 기록하기</p>
+          </div>
+          <span class="count" data-progress>0/0</span>
+        </div>
+        <ul class="tasks" data-list="baby-books" data-add-label="책 제목 추가"></ul>
+        <p class="list-hint">읽고 싶은 육아 책을 추가해 보세요.</p>
+        <p class="tip">책 제목을 넣고, 지은이는 ✎로 덧붙이면 돼요. 다 읽은 책은 체크해 두세요.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
           <span class="card-ico" aria-hidden="true">🏫</span>
           <div>
             <h3>2028년 3월 어린이집</h3>
@@ -1681,8 +1698,14 @@
     });
   }
 
+  function syncEmpty(ul) {
+    if (!ul) return;
+    ul.classList.toggle('has-items', !!$$('.task', ul).length);
+  }
+
   function saveList(ul) {
     if (!ul) return;
+    syncEmpty(ul);
     var key = ul.getAttribute('data-list');
     if (!key) return;
     savedLists[key] = $$('.task', ul).map(readItem);
@@ -1693,9 +1716,10 @@
     var form = document.createElement('form');
     form.className = 'task-add';
     form.setAttribute('novalidate', '');
+    var addLabel = ul.getAttribute('data-add-label') || '할 일 추가';
     var input = document.createElement('input');
     input.type = 'text'; input.className = 'task-add-input';
-    input.placeholder = '할 일 추가'; input.setAttribute('aria-label', '할 일 추가');
+    input.placeholder = addLabel; input.setAttribute('aria-label', addLabel);
     input.maxLength = 80; input.autocomplete = 'off';
     var btn = document.createElement('button');
     btn.type = 'submit'; btn.className = 'task-add-btn'; btn.textContent = '+ 추가';
@@ -1773,6 +1797,7 @@
     });
 
     buildAddForm(ul);
+    syncEmpty(ul);
   });
 
   updateProgress();
