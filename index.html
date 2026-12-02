@@ -122,53 +122,12 @@
   }
   .dday-right b{display:block;font-size:13px;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 
-  .pregbar{height:8px;margin:11px 0 11px;border-radius:99px;background:#FCE7EF;overflow:hidden}
+  .pregbar{height:6px;margin:13px 0 0;border-radius:99px;background:#FCE7EF;overflow:hidden;position:relative;z-index:1}
   .pregbar span{
     display:block;height:100%;width:68%;border-radius:99px;
     background:linear-gradient(90deg,#FBC2D6,#EC6E97);
     transition:width .9s cubic-bezier(.22,.7,.3,1);
   }
-  .badges{display:flex;flex-wrap:wrap;gap:6px}
-  .badge{
-    display:inline-flex;align-items:center;gap:5px;
-    padding:5px 10px;border-radius:99px;
-    font-size:11.5px;font-weight:600;line-height:1.2;
-  }
-  .badge-pink{background:var(--pink-pale);color:#C4477A;border:1px solid #FBD2E1}
-  .badge-cream{background:#FFF6E7;color:#96671F;border:1px solid #FBE8C6}
-  .badge-soft{background:#F6F2FB;color:#7A63AE;border:1px solid #E7DEF7}
-  .badge b{font-weight:800}
-
-  .brief-lines{
-    list-style:none;margin:13px 0 0;padding:13px 13px 4px;
-    border-top:1px dashed #F6DCE7;
-    display:flex;flex-direction:column;gap:8px;
-    position:relative;z-index:1;
-  }
-  .brief-lines li{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
-  .brief-lines .bl-tag{
-    flex:none;min-width:50px;margin-top:1px;
-    padding:2px 7px;border-radius:7px;
-    background:#FFF0F6;color:#B6577F;
-    font-size:10px;font-weight:800;text-align:center;letter-spacing:.01em;
-  }
-  .brief-lines .bl-text{min-width:0}
-  .brief-lines b{color:#4A333C;font-weight:800}
-
-  .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;z-index:1}
-  .jump-btn{
-    display:inline-flex;align-items:center;gap:5px;
-    padding:7px 11px;border-radius:99px;
-    border:1px solid #F5DDE7;background:#fff;color:var(--ink-2);
-    font:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;
-    cursor:pointer;
-    transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .jump-btn span{font-size:12px;line-height:1}
-  .jump-btn:active{transform:scale(.96)}
-  .jump-btn:hover{border-color:#F2BFD2;color:#C0567F;background:#FFF8FB}
-  .jump-btn:focus-visible{outline:2px solid #D65A87;outline-offset:2px}
 
   /* ───────── 탭 (JS 없이 동작하는 CSS 전용 라디오 탭) ───────── */
   /* 라디오 입력은 화면에서만 감추고 display:none 은 쓰지 않는다 (iOS 에서 label 클릭이 먹도록) */
@@ -603,7 +562,36 @@
   .agenda-head{display:flex;align-items:baseline;gap:7px;margin:0 0 7px}
   .agenda-head h2{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.03em;color:#4A333C}
   .agenda-head p{margin:0;font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em}
-  .agenda-grid{display:grid;grid-template-columns:1fr;gap:8px}
+
+  /* 일정 카드 — 가로 스와이프 캐러셀 (좁은 화면 1장 + 다음 장 살짝 보임 / 넓은 화면 2열) */
+  .agenda-carousel{position:relative}
+  .agenda-track{
+    display:flex;gap:10px;   /* stretch: 두 카드 높이를 맞춰 점이 카드 바로 아래에 오게 */
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scroll-behavior:smooth;
+    padding:3px 2px 9px;
+    outline:none;
+    scrollbar-width:none;
+  }
+  .agenda-track::-webkit-scrollbar{display:none}
+  .agenda-track > .card-agenda{flex:0 0 92%;scroll-snap-align:start;scroll-snap-stop:always}
+  .agenda-track:focus-visible{box-shadow:0 0 0 2px #F7A9C2;border-radius:18px}
+  .agenda-dots{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:9px}
+  .agenda-dot{
+    display:grid;place-items:center;width:34px;height:28px;padding:0;
+    border:0;background:none;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .agenda-dot span{
+    display:block;width:7px;height:7px;border-radius:99px;background:#EFC6D7;
+    transition:width .2s ease,background .2s ease,transform .12s ease;
+  }
+  .agenda-dot.is-active span{width:19px;background:var(--pink)}
+  .agenda-dot:active span{transform:scale(.88)}
+  .agenda-dot:focus-visible{outline:2px solid #D65A87;outline-offset:1px;border-radius:9px}
+
   .card-agenda{padding:11px 13px 12px;gap:5px;border-radius:16px}
   .card-ico-sm{width:24px;height:24px;border-radius:8px;font-size:12px}
   .card-agenda .card-head{gap:7px}
@@ -645,7 +633,9 @@
     .card-wide{grid-column:1 / -1}
     .card{padding:18px 19px 19px}
     .agenda{margin-top:18px}
-    .agenda-grid{grid-template-columns:1fr 1fr;gap:14px}
+    .agenda-track{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:14px;overflow:visible;padding:0;scroll-snap-type:none}
+    .agenda-track > .card-agenda{flex:1 1 auto;scroll-snap-align:none}
+    .agenda-dots{display:none}
     .card-agenda{padding:15px 17px 16px}
     .card-agenda .card-head h3{font-size:14px}
     .cal-compact .cal-title{font-size:13px}
@@ -654,7 +644,6 @@
     .plans{grid-template-columns:1fr 1fr;gap:12px}
     .plan{padding:14px 15px 15px}
     .rsu-rounds span{font-size:9.5px}
-    .brief-lines{margin-top:15px;padding-top:15px}
   }
   @media (min-width:980px){
     .brief{padding:24px 26px 21px}
@@ -680,7 +669,7 @@
   <div class="wrap">
     <p class="eyebrow">삐꾸리 비서실</p>
     <h1>민지 님의 오늘 브리핑</h1>
-    <p class="hero-sub">이번 주 일정은 위에, 나머지 챙길 일은 여섯 탭에 담았어요</p>
+    <p class="hero-sub">일정은 바로 아래에, 나머지 챙길 일은 여섯 탭에 담았어요</p>
 
     <section class="brief" aria-labelledby="briefTitle">
       <h2 class="sr-only" id="briefTitle">오늘 브리핑</h2>
@@ -701,40 +690,6 @@
       </div>
 
       <div class="pregbar" aria-hidden="true"><span id="pregFill"></span></div>
-
-      <div class="badges">
-        <span class="badge badge-pink" id="weekBadge">임신 27주 차</span>
-        <span class="badge badge-cream">여아 · 태명 단오</span>
-        <span class="badge badge-soft">조정된 예정일 반영</span>
-      </div>
-
-      <ul class="brief-lines">
-        <li>
-          <span class="bl-tag">이번 주</span>
-          <span class="bl-text"><b>금 12/04 15:30</b> 반포124 분양가 재심의 결과 확인 · 토·일 결혼식 2건·청모 1건</span>
-        </li>
-        <li>
-          <span class="bl-tag">이번 달</span>
-          <span class="bl-text"><b>12월 초</b>까지 휴직 1안·2안 중 결정 (연차 20일 선소진 / 출산휴가 먼저)</span>
-        </li>
-        <li>
-          <span class="bl-tag">건강</span>
-          <span class="bl-text"><b>12/19</b> 진료 시 백일해(Tdap) 접종 예정</span>
-        </li>
-        <li>
-          <span class="bl-tag">일정</span>
-          <span class="bl-text"><b>12/12</b> 천문대 관람 · 환불 마감 12/11 16:00</span>
-        </li>
-      </ul>
-
-      <div class="jump">
-        <label class="jump-btn" for="tab-r-health"><span aria-hidden="true">🩺</span>건강</label>
-        <label class="jump-btn" for="tab-r-life"><span aria-hidden="true">🧺</span>생활</label>
-        <label class="jump-btn" for="tab-r-baby"><span aria-hidden="true">🍼</span>육아</label>
-        <label class="jump-btn" for="tab-r-work"><span aria-hidden="true">💼</span>회사</label>
-        <label class="jump-btn" for="tab-r-grow"><span aria-hidden="true">🌱</span>자기계발</label>
-        <label class="jump-btn" for="tab-r-asset"><span aria-hidden="true">🏙️</span>자산</label>
-      </div>
     </section>
   </div>
 </header>
@@ -745,9 +700,10 @@
     <h2 id="agendaTitle">일정</h2>
     <p>이번 주 · 12월</p>
   </div>
-  <div class="agenda-grid">
+  <div class="agenda-carousel">
+    <div class="agenda-track" id="agendaTrack" tabindex="0" role="group" aria-label="일정 카드 — 옆으로 넘겨 보세요">
 
-      <article class="card card-agenda">
+      <article class="card card-agenda" id="agenda-week">
         <div class="card-head">
           <span class="card-ico card-ico-sm" aria-hidden="true">📅</span>
           <div>
@@ -795,7 +751,7 @@
         </ul>
       </article>
 
-      <article class="card card-agenda">
+      <article class="card card-agenda" id="agenda-month">
         <div class="card-head">
           <span class="card-ico card-ico-sm" aria-hidden="true">🗓️</span>
           <div>
@@ -841,7 +797,12 @@
         <p class="cal-note">초대는 <b>수락한 일정만</b> 담았어요. 아직 응답하지 않은 초대가 4건 있는데, 제목에 개인적인 내용이 있어 여기엔 싣지 않았고 네이버 캘린더에서 확인할 수 있어요.</p>
       </article>
 
-</div>
+    </div>
+  </div>
+  <div class="agenda-dots" id="agendaDots">
+    <button type="button" class="agenda-dot is-active" aria-label="이번 주 일정 카드 보기" aria-current="true"><span aria-hidden="true"></span></button>
+    <button type="button" class="agenda-dot" aria-label="12월 예정 일정 카드 보기" aria-current="false"><span aria-hidden="true"></span></button>
+  </div>
 </section>
 
 
@@ -1775,6 +1736,66 @@
       }
     });
   });
+
+  /* ── 일정 캐러셀 (이번 주 · 12월) ──
+     넘기는 동작은 CSS scroll-snap 이 맡고, 여기서는 점 표시와 점·키보드 이동만 돕는다. */
+  (function () {
+    var track = $('#agendaTrack');
+    if (!track) return;
+    var cards = $$('.card-agenda', track);
+    var dots = $$('.agenda-dot');
+    if (!cards.length) return;
+
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    function setActive(i) {
+      dots.forEach(function (d, k) {
+        d.classList.toggle('is-active', k === i);
+        d.setAttribute('aria-current', k === i ? 'true' : 'false');
+      });
+    }
+
+    function current() {
+      var r = track.getBoundingClientRect();
+      var best = 0, bestGap = Infinity;
+      cards.forEach(function (c, i) {
+        var gap = Math.abs(c.getBoundingClientRect().left - r.left);
+        if (gap < bestGap) { bestGap = gap; best = i; }
+      });
+      return best;
+    }
+
+    function goTo(i) {
+      if (i < 0) i = 0;
+      if (i > cards.length - 1) i = cards.length - 1;
+      var r = track.getBoundingClientRect();
+      var c = cards[i].getBoundingClientRect();
+      var left = track.scrollLeft + (c.left - r.left) - 2;   /* 트랙 왼쪽 여백만큼 보정 */
+      try { track.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' }); }
+      catch (e) { track.scrollLeft = left; }
+      setActive(i);
+    }
+
+    var queued = false;
+    track.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () { queued = false; setActive(current()); });
+    }, { passive: true });
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { goTo(i); });
+    });
+
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
+    });
+
+    window.addEventListener('resize', function () { setActive(current()); });
+
+    setActive(current());
+  })();
 
   /* ── 체크리스트 (localStorage) ──
      기본 항목은 HTML에 그대로 있어 JS가 꺼져 있어도 보인다.
