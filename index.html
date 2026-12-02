@@ -380,10 +380,10 @@
   }
 
   /* 이름 후보 */
-  .names{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+  .names{display:grid;grid-template-columns:1fr;gap:9px;margin-top:2px}
   .name-btn{
     display:flex;flex-direction:column;gap:1px;align-items:flex-start;
-    padding:10px 12px;
+    padding:12px 13px;
     border:1px solid #F5DFE8;border-radius:14px;background:#FFFBFD;
     font:inherit;text-align:left;cursor:pointer;
     transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .12s ease;
@@ -395,6 +395,9 @@
   .name-btn.is-picked{background:var(--pink-pale);border-color:#F7AFC7;box-shadow:0 0 0 3px #FFF0F5}
   .name-btn.is-picked b{color:#C4477A}
   .name-btn:focus-visible{outline:2px solid #D65A87;outline-offset:2px}
+  .name-btn .name-hanja{font-size:12px;font-weight:700;color:#B6577F;letter-spacing:.06em}
+  .name-mean{display:block;margin-top:5px;font-size:11.5px;font-weight:500;color:var(--ink-2);line-height:1.55}
+  .name-mean em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;color:var(--ink-3);line-height:1.5}
 
   /* 지원금 */
   .stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#FDF1F5;margin:3px 0 4px}
@@ -421,6 +424,14 @@
   .row-main{flex:1;min-width:0;display:flex;flex-direction:column}
   .row-main b{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
   .row-main small{font-size:11px;color:var(--ink-3);line-height:1.45}
+  .rows li.row-linked{padding:0}
+  .row-link{
+    display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;
+    text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
+  }
+  .row-link .row-main b::after{content:" ↗";font-size:11px;color:#C0567F;font-weight:700}
+  .row-link:active .row-main b{color:#C4477A}
+  .chip-link{background:var(--pink-pale);color:#C4477A}
 
   .chip{
     flex:none;padding:4px 8px;border-radius:8px;
@@ -575,7 +586,7 @@
 
   /* ───────── 반응형 ───────── */
   @media (min-width:560px){
-    .names{grid-template-columns:repeat(4,1fr)}
+    .names{grid-template-columns:repeat(2,1fr)}
   }
   @media (min-width:720px){
     .wrap{padding:0 24px}
@@ -884,30 +895,6 @@
         <p class="note">필라테스는 12/01에 마쳤고 다음은 12/03(목) 저녁이에요. 다음 진료는 12/19(토) 오전이에요.</p>
       </article>
 
-      <article class="card">
-        <div class="card-head">
-          <span class="card-ico" aria-hidden="true">🌿</span>
-          <div>
-            <h3>컨디션 케어</h3>
-            <p class="card-sub">유당불내증 · 속 편한 쪽으로</p>
-          </div>
-        </div>
-        <ul class="rows">
-          <li>
-            <span class="row-ico" aria-hidden="true">🥛</span>
-            <div class="row-main"><b>우유 대신 오트·아몬드</b><small>요거트보다 상큼한 과일 음료가 편해요</small></div>
-          </li>
-          <li>
-            <span class="row-ico" aria-hidden="true">🍚</span>
-            <div class="row-main"><b>아침은 부드럽게</b><small>두부 계란죽 · 바나나 오트밀죽</small></div>
-          </li>
-          <li>
-            <span class="row-ico" aria-hidden="true">💧</span>
-            <div class="row-main"><b>물 자주, 많이 걸은 날은 쉬기</b><small>다리 올려두고 짧게라도 눕기</small></div>
-          </li>
-        </ul>
-      </article>
-
     </div>
   </section>
 
@@ -1073,24 +1060,6 @@
 
       <article class="card card-wide">
         <div class="card-head">
-          <span class="card-ico" aria-hidden="true">💚</span>
-          <div>
-            <h3>네이버페이 정산</h3>
-            <p class="card-sub">구매확정 · 포토리뷰</p>
-          </div>
-          <span class="chip chip-done">완료</span>
-        </div>
-        <ul class="rows">
-          <li>
-            <div class="row-main"><b>컬리N마트 10건 구매확정 · 포토리뷰</b><small>12/02 마무리</small></div>
-            <span class="v-amt">+738원</span>
-          </li>
-        </ul>
-        <p class="note">적립된 포인트는 다음 장보기에 쓰면 돼요.</p>
-      </article>
-
-      <article class="card card-wide">
-        <div class="card-head">
           <span class="card-ico" aria-hidden="true">📝</span>
           <div>
             <h3>짧은 메모</h3>
@@ -1118,14 +1087,26 @@
           <span class="card-ico" aria-hidden="true">🩷</span>
           <div>
             <h3>이름 후보</h3>
-            <p class="card-sub">마음에 드는 이름을 눌러 표시해 두세요</p>
+            <p class="card-sub">두 후보 중 하나를 눌러 마음을 표시해 두세요</p>
           </div>
         </div>
         <div class="names">
-          <button class="name-btn" type="button" data-name="은솔" aria-pressed="false"><b>송은솔</b><small>宋銀率</small></button>
-          <button class="name-btn" type="button" data-name="은채" aria-pressed="false"><b>송은채</b><small>&nbsp;</small></button>
-          <button class="name-btn" type="button" data-name="은빛" aria-pressed="false"><b>송은빛</b><small>&nbsp;</small></button>
-          <button class="name-btn" type="button" data-name="아람" aria-pressed="false"><b>송아람</b><small>&nbsp;</small></button>
+          <button class="name-btn" type="button" data-name="은솔" aria-pressed="false">
+            <b>송은솔</b>
+            <small class="name-hanja">宋銀率</small>
+            <span class="name-mean">銀 맑고 깨끗한 은 · 率 이끌 솔
+              <em>대법원 인명용 한자 · 81수리 4격·음양 조화 우수</em>
+              <em>恩率(은혜 은 · 이끌 솔)도 가능</em>
+            </span>
+          </button>
+          <button class="name-btn" type="button" data-name="은채" aria-pressed="false">
+            <b>송은채</b>
+            <small class="name-hanja">宋恩采 · 宋恩彩</small>
+            <span class="name-mean">恩 은혜 은 · 采 풍채/빛날 채 또는 彩 빛깔 채
+              <em>부드럽고 단아한 인상</em>
+              <em>銀采(맑고 깨끗한 은 · 풍채 채)도 가능</em>
+            </span>
+          </button>
         </div>
         <p class="note" id="nameNote">아직 마음에 드는 이름을 골라 두지 않았어요.</p>
       </article>
@@ -1175,19 +1156,23 @@
           <span class="card-ico" aria-hidden="true">📋</span>
           <div>
             <h3>준비 현황 &amp; 알림</h3>
-            <p class="card-sub">체크리스트 시트는 정리돼 있어요</p>
+            <p class="card-sub">체크리스트 두 개는 구글 시트에서 바로 열려요</p>
           </div>
         </div>
         <ul class="rows">
-          <li>
-            <span class="row-ico" aria-hidden="true">✅</span>
-            <div class="row-main"><b>남편 체크리스트</b><small>65개 항목 · 구글 시트</small></div>
-            <span class="chip chip-done">완료</span>
+          <li class="row-linked">
+            <a class="row-link" href="https://docs.google.com/spreadsheets/d/1CB8fBWxn6OpSmCNUbYUUyRAGR1QH4wCQoxv3ts-9qB0/edit#gid=1666136974">
+              <span class="row-ico" aria-hidden="true">✅</span>
+              <span class="row-main"><b>출산직후 남편 체크리스트</b><small>65개 항목 · 구글 시트에서 열기</small></span>
+              <span class="chip chip-link">시트 열기</span>
+            </a>
           </li>
-          <li>
-            <span class="row-ico" aria-hidden="true">✅</span>
-            <div class="row-main"><b>출산가방 체크리스트</b><small>34개 항목 · 구글 시트</small></div>
-            <span class="chip chip-done">완료</span>
+          <li class="row-linked">
+            <a class="row-link" href="https://docs.google.com/spreadsheets/d/1CB8fBWxn6OpSmCNUbYUUyRAGR1QH4wCQoxv3ts-9qB0/edit#gid=1814251350">
+              <span class="row-ico" aria-hidden="true">✅</span>
+              <span class="row-main"><b>출산가방 체크리스트</b><small>34개 항목 · 구글 시트에서 열기</small></span>
+              <span class="chip chip-link">시트 열기</span>
+            </a>
           </li>
           <li>
             <span class="row-ico" aria-hidden="true">🤝</span>
@@ -1599,6 +1584,24 @@
         </ul>
       </article>
 
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">💚</span>
+          <div>
+            <h3>네이버페이 정산</h3>
+            <p class="card-sub">구매확정 · 포토리뷰</p>
+          </div>
+          <span class="chip chip-done">완료</span>
+        </div>
+        <ul class="rows">
+          <li>
+            <div class="row-main"><b>컬리N마트 10건 구매확정 · 포토리뷰</b><small>12/02 마무리</small></div>
+            <span class="v-amt">+738원</span>
+          </li>
+        </ul>
+        <p class="note">적립된 포인트는 다음 장보기에 쓰면 돼요.</p>
+      </article>
+
     </div>
   </section>
 
@@ -1965,6 +1968,8 @@
   var pickedName = getSaved(NAME_KEY) || '';
   var nameButtons = $$('.name-btn');
   var nameNote = $('#nameNote');
+  var nameValues = nameButtons.map(function (btn) { return btn.getAttribute('data-name'); });
+  if (pickedName && nameValues.indexOf(pickedName) === -1) pickedName = '';
 
   function paintNames() {
     var pickedLabel = '';
