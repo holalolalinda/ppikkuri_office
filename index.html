@@ -440,6 +440,42 @@
   }
   .layout-fig figcaption{margin-top:6px;font-size:11px;color:var(--ink-3);line-height:1.5}
 
+  /* ── 1안·2안 배치도 + 클릭 확대(라이트박스) ── */
+  .plan-figs{display:grid;grid-template-columns:1fr;gap:12px;margin:11px 0 0}
+  @media (min-width:720px){ .plan-figs{grid-template-columns:1fr 1fr;gap:14px} }
+  .layout-fig.plan-fig{margin:0}
+  .layout-fig .plan-cap{
+    margin:0 0 6px;display:flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.4;
+  }
+  .plan-tag{
+    flex:none;padding:2px 7px;border-radius:6px;
+    background:#EC6E97;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+  }
+  .plan-tag-alt{background:#AE9BE0}
+  .layout-fig img.zoomable{cursor:zoom-in}
+  .layout-fig img.zoomable:focus-visible{outline:2px solid #EC6E97;outline-offset:3px}
+  .layout-fig .plan-note{margin:6px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.45}
+
+  .lightbox{
+    position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:10px;
+    padding:calc(58px + env(safe-area-inset-top, 0px)) 14px calc(24px + env(safe-area-inset-bottom, 0px));
+    background:rgba(20,14,24,.92);cursor:zoom-out;
+  }
+  .lightbox[hidden]{display:none}
+  .lightbox img{
+    max-width:min(100%, 1100px);max-height:100%;width:auto;height:auto;
+    border-radius:10px;background:#fff;box-shadow:0 12px 44px rgba(0,0,0,.5);
+  }
+  .lightbox .lb-cap{margin:0;color:#fff;font-size:12px;line-height:1.5;text-align:center;max-width:540px;opacity:.86}
+  .lightbox .lb-close{
+    position:absolute;top:calc(10px + env(safe-area-inset-top, 0px));right:12px;
+    width:42px;height:42px;border:0;border-radius:999px;
+    background:rgba(255,255,255,.18);color:#fff;font-size:17px;font-weight:800;line-height:1;
+    cursor:pointer;
+  }
+
   .chip{
     flex:none;padding:4px 8px;border-radius:8px;
     font-size:10.5px;font-weight:800;white-space:nowrap;
@@ -1182,6 +1218,44 @@
         <p class="tip">책 제목을 넣고, 지은이는 ✎로 덧붙이면 돼요. 다 읽은 책은 체크해 두세요.</p>
       </article>
 
+      <article class="card card-wide">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🧸</span>
+          <div>
+            <h3>아기방 가구 배치</h3>
+            <p class="card-sub">좌측 상단 침실(확장) · 447.5 × 264.5cm</p>
+          </div>
+          <span class="chip chip-warm">검토 중</span>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="row-ico" aria-hidden="true">🛏️</span>
+            <div class="row-main"><b>안데르센 솔라 데이베드</b><small>SS 120 × 212cm · 이지도어 180도</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">🗄️</span>
+            <div class="row-main"><b>한샘 샘키즈 수납장</b><small>870 또는 1305 · 붙박이장과 간격 보기</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">📐</span>
+            <div class="row-main"><b>배치도 v2 · 1안 추천</b><small>침대는 아래 벽, 수납은 위 벽 → 붙박이장 앞 73cm · 통로 111cm</small></div>
+          </li>
+        </ul>
+        <div class="plan-figs">
+          <figure class="layout-fig plan-fig">
+            <figcaption class="plan-cap"><span class="plan-tag">1안</span>추천 · 붙박이장 앞을 넓게 쓰는 배치</figcaption>
+            <img class="zoomable" src="baby-room-plan1.png" alt="1안 배치도 — 솔라 데이베드는 아래 벽, 샘키즈 수납장은 위 벽, 붙박이장 문 열림 73cm, 통로 111cm" width="1346" height="962" tabindex="0" role="button" aria-label="1안 배치도 확대해서 보기">
+            <p class="plan-note">붙박이장 문 열림 약 73cm OK · 통로 111cm</p>
+          </figure>
+          <figure class="layout-fig plan-fig">
+            <figcaption class="plan-cap"><span class="plan-tag plan-tag-alt">2안</span>대안 · 위쪽 벽에 침대, 붙박이장 앞 60cm 띄움</figcaption>
+            <img class="zoomable" src="baby-room-plan2.png" alt="2안 배치도 — 솔라 데이베드를 위쪽 벽에 두고 붙박이장 문 열림 60cm 확보, 통로 111cm" width="1346" height="962" tabindex="0" role="button" aria-label="2안 배치도 확대해서 보기">
+            <p class="plan-note">붙박이장 문 앞 60cm만 띄움 · 통로 111cm</p>
+          </figure>
+        </div>
+        <p class="tip">오른쪽 위 붙박이장(165 × 62cm)은 고정이라 문 열림 60cm를 비워야 해요. 남은 건 가구 주문과 최종 배치 확정이에요.</p>
+      </article>
+
       <article class="card">
         <div class="card-head">
           <span class="card-ico" aria-hidden="true">💳</span>
@@ -1247,35 +1321,6 @@
         <p class="tip">입소대기 신청은 주민번호가 나오는 즉시가 가장 좋아요. 희망 어린이집 3곳을 미리 정해 두면 신청이 빨라져요.</p>
       </article>
 
-      <article class="card card-wide">
-        <div class="card-head">
-          <span class="card-ico" aria-hidden="true">🧸</span>
-          <div>
-            <h3>아기방 가구 배치</h3>
-            <p class="card-sub">좌측 상단 침실(확장) · 447.5 × 264.5cm</p>
-          </div>
-          <span class="chip chip-warm">검토 중</span>
-        </div>
-        <ul class="rows">
-          <li>
-            <span class="row-ico" aria-hidden="true">🛏️</span>
-            <div class="row-main"><b>안데르센 솔라 데이베드</b><small>SS 120 × 212cm · 이지도어 180도</small></div>
-          </li>
-          <li>
-            <span class="row-ico" aria-hidden="true">🗄️</span>
-            <div class="row-main"><b>한샘 샘키즈 수납장</b><small>870 또는 1305 · 붙박이장과 간격 보기</small></div>
-          </li>
-          <li>
-            <span class="row-ico" aria-hidden="true">📐</span>
-            <div class="row-main"><b>배치도 v2 · 1안 추천</b><small>침대는 아래 벽, 수납은 위 벽 → 붙박이장 앞 73cm · 통로 111cm</small></div>
-          </li>
-        </ul>
-        <figure class="layout-fig">
-          <img src="baby-room-layout.png" alt="아기방 가구 배치도 1안·2안" width="2780" height="1042">
-          <figcaption>왼쪽이 추천 1안, 오른쪽이 대안 2안이에요. 두 안 모두 통로 111cm는 같아요.</figcaption>
-        </figure>
-        <p class="tip">오른쪽 위 붙박이장(165 × 62cm)은 고정이라 문 열림 60cm를 비워야 해요. 남은 건 가구 주문과 최종 배치 확정이에요.</p>
-      </article>
 
     </div>
   </section>
@@ -2061,6 +2106,60 @@
     });
   }
   if (memoBtn) memoBtn.addEventListener('click', saveMemo);
+})();
+</script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="배치도 확대 보기" hidden>
+  <button class="lb-close" type="button" aria-label="확대 보기 닫기">✕</button>
+  <img class="lb-img" alt="">
+  <p class="lb-cap"></p>
+</div>
+<script>
+/* 배치도 이미지 클릭 확대 — 배경이나 ✕, Esc로 닫는다. */
+(function () {
+  var box = document.getElementById('lightbox');
+  if (!box) return;
+  var lbImg = box.querySelector('.lb-img');
+  var lbCap = box.querySelector('.lb-cap');
+  var closeBtn = box.querySelector('.lb-close');
+  var lastFocus = null;
+
+  function open(src, alt, caption, trigger) {
+    lastFocus = trigger || null;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lbCap.textContent = caption || '';
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+  }
+
+  function close() {
+    if (box.hidden) return;
+    box.hidden = true;
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('img.zoomable'), function (el) {
+    el.addEventListener('click', function () {
+      var fig = el.parentNode;
+      var cap = fig ? fig.querySelector('.plan-cap') : null;
+      var text = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+      open(el.getAttribute('src'), el.getAttribute('alt'), text, el);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  });
+
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target !== lbImg) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) close();
+  });
 })();
 </script>
 </body>
