@@ -1688,7 +1688,12 @@
     $$('.card').forEach(function (card) {
       var cardTasks = $$('.task', card);
       var counter = $('[data-progress]', card);
-      if (!cardTasks.length || !counter) return;
+      if (!counter) return;
+      if (!cardTasks.length) {
+        counter.textContent = '0/0';
+        counter.setAttribute('aria-label', '0개 중 0개 완료');
+        return;
+      }
       var done = cardTasks.filter(function (task) {
         var input = $('input', task);
         return input && input.checked;
