@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF8F5">
+<title>삐꾸리 비서실 · 민지 님</title>
+<style>
+  :root{
+    --bg:#FFF8F5;
+    --card:#FFFFFF;
+    --ink:#33242B;
+    --ink-2:#6B5560;
+    --ink-3:#95808A;
+    --pink:#EC6E97;
+    --pink-2:#F7A9C2;
+    --pink-pale:#FFEDF3;
+    --cream:#FFF4E6;
+    --mint:#7FCBB9;
+    --lilac:#AE9BE0;
+    --peach:#F2A45E;
+    --line:#F3E2E8;
+    --line-2:#F8EDF1;
+    --shadow:0 16px 38px rgba(190,130,152,.13);
+    --shadow-sm:0 5px 14px rgba(190,130,152,.09);
+    --r:20px;
+    --wrap:880px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    letter-spacing:-.01em;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+      radial-gradient(680px 420px at 86% -12%, #FFE3EC 0%, rgba(255,227,236,0) 62%),
+      radial-gradient(520px 380px at -10% 4%, #FFF1DC 0%, rgba(255,241,220,0) 62%),
+      linear-gradient(180deg,#FFF9F6 0%,#FFF6F9 55%,#FFF9F6 100%);
+  }
+  [hidden]{display:none !important}
+  .sr-only{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+  }
+  .skip{
+    position:absolute;left:12px;top:-48px;z-index:80;background:#fff;color:var(--ink);
+    padding:10px 14px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;font-weight:700;
+  }
+  .skip:focus{top:12px}
+
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 18px}
+
+  /* ───────── 헤더 ───────── */
+  .hero{padding-top:calc(env(safe-area-inset-top, 0px) + 26px);padding-bottom:4px}
+  .eyebrow{
+    margin:0;
+    font-size:11px;font-weight:800;letter-spacing:.18em;
+    color:var(--pink);text-transform:uppercase;
+  }
+  h1{
+    margin:4px 0 4px;
+    font-size:clamp(21px,5.8vw,27px);
+    font-weight:800;
+    letter-spacing:-.035em;
+    line-height:1.28;
+  }
+  .hero-sub{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+
+  /* 브리핑 카드 */
+  .brief{
+    position:relative;
+    margin-top:16px;
+    padding:18px 18px 16px;
+    border:1px solid #FBE2EC;
+    border-radius:26px;
+    background:linear-gradient(160deg,#FFFFFF 0%,#FFF5F9 100%);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .brief::after{
+    content:"";
+    position:absolute;right:-52px;top:-64px;
+    width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, #FFE0EC 0%, rgba(255,224,236,0) 68%);
+    pointer-events:none;
+  }
+  .brief-top{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+  .brief-date{margin:0;font-size:12.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .brief-tag{
+    padding:3px 8px;border-radius:99px;
+    background:var(--pink);color:#fff;
+    font-size:10px;font-weight:800;letter-spacing:.02em;
+  }
+  .dday{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+    margin-top:4px;position:relative;z-index:1;
+  }
+  .dday-left{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .dday-num{
+    font-size:clamp(38px,11.5vw,46px);
+    font-weight:800;line-height:1;letter-spacing:-.045em;
+    color:var(--pink);
+    font-variant-numeric:tabular-nums;
+  }
+  .dday-label{font-size:12px;color:var(--ink-2);font-weight:600}
+  .dday-right{
+    text-align:right;font-size:12px;color:var(--ink-2);line-height:1.65;
+    padding-bottom:3px;flex:none;
+  }
+  .dday-right b{display:block;font-size:13px;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+
+  .pregbar{height:8px;margin:11px 0 11px;border-radius:99px;background:#FCE7EF;overflow:hidden}
+  .pregbar span{
+    display:block;height:100%;width:68%;border-radius:99px;
+    background:linear-gradient(90deg,#FBC2D6,#EC6E97);
+    transition:width .9s cubic-bezier(.22,.7,.3,1);
+  }
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:5px 10px;border-radius:99px;
+    font-size:11.5px;font-weight:600;line-height:1.2;
+  }
+  .badge-pink{background:var(--pink-pale);color:#C4477A;border:1px solid #FBD2E1}
+  .badge-cream{background:#FFF6E7;color:#96671F;border:1px solid #FBE8C6}
+  .badge-soft{background:#F6F2FB;color:#7A63AE;border:1px solid #E7DEF7}
+  .badge b{font-weight:800}
+
+  .brief-lines{
+    list-style:none;margin:13px 0 0;padding:13px 13px 4px;
+    border-top:1px dashed #F6DCE7;
+    display:flex;flex-direction:column;gap:8px;
+    position:relative;z-index:1;
+  }
+  .brief-lines li{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+  .brief-lines .bl-tag{
+    flex:none;min-width:50px;margin-top:1px;
+    padding:2px 7px;border-radius:7px;
+    background:#FFF0F6;color:#B6577F;
+    font-size:10px;font-weight:800;text-align:center;letter-spacing:.01em;
+  }
+  .brief-lines .bl-text{min-width:0}
+  .brief-lines b{color:#4A333C;font-weight:800}
+
+  .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;z-index:1}
+  .jump-btn{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:7px 11px;border-radius:99px;
+    border:1px solid #F5DDE7;background:#fff;color:var(--ink-2);
+    font:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;
+    cursor:pointer;
+    transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .jump-btn span{font-size:12px;line-height:1}
+  .jump-btn:active{transform:scale(.96)}
+  .jump-btn:hover{border-color:#F2BFD2;color:#C0567F;background:#FFF8FB}
+  .jump-btn:focus-visible{outline:2px solid #D65A87;outline-offset:2px}
+
+  /* ───────── 탭 (JS 없이 동작하는 CSS 전용 라디오 탭) ───────── */
+  /* 라디오 입력은 화면에서만 감추고 display:none 은 쓰지 않는다 (iOS 에서 label 클릭이 먹도록) */
+  .tab-radio{
+    position:fixed;top:0;left:0;
+    width:1px;height:1px;
+    margin:-1px;padding:0;border:0;
+    opacity:0;overflow:hidden;pointer-events:none;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
+  .tabs{
+    position:sticky;top:0;z-index:30;
+    margin-top:14px;
+    padding:calc(8px + env(safe-area-inset-top, 0px)) 18px 9px;
+    background:rgba(255,248,245,.93);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3);
+    backdrop-filter:blur(14px) saturate(1.3);
+    border-bottom:1px solid rgba(243,226,232,.8);
+  }
+  .tabs-inner{
+    width:100%;max-width:calc(var(--wrap) - 36px);margin:0 auto;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  }
+  .tab{
+    display:flex;align-items:center;justify-content:center;
+    min-height:42px;padding:8px 4px;
+    border:1px solid #F3DDE6;border-radius:14px;
+    background:#fff;color:var(--ink-2);
+    font:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.02em;
+    cursor:pointer;
+    -webkit-user-select:none;user-select:none;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tab:active{transform:scale(.97)}
+
+  /* 선택된 탭 — 라디오가 체크되면 그 label 이 활성 모양이 된다 */
+  #tab-r-health:checked ~ .tabs label[for="tab-r-health"]{
+    background:linear-gradient(150deg,#F27CA2,#EC6E97);
+    border-color:#EC6E97;color:#fff;
+    box-shadow:0 7px 16px rgba(236,110,151,.3);
+  }
+  #tab-r-life:checked ~ .tabs label[for="tab-r-life"]{
+    background:linear-gradient(150deg,#F27CA2,#EC6E97);
+    border-color:#EC6E97;color:#fff;
+    box-shadow:0 7px 16px rgba(236,110,151,.3);
+  }
+  #tab-r-baby:checked ~ .tabs label[for="tab-r-baby"]{
+    background:linear-gradient(150deg,#F27CA2,#EC6E97);
+    border-color:#EC6E97;color:#fff;
+    box-shadow:0 7px 16px rgba(236,110,151,.3);
+  }
+  #tab-r-work:checked ~ .tabs label[for="tab-r-work"]{
+    background:linear-gradient(150deg,#F27CA2,#EC6E97);
+    border-color:#EC6E97;color:#fff;
+    box-shadow:0 7px 16px rgba(236,110,151,.3);
+  }
+  #tab-r-grow:checked ~ .tabs label[for="tab-r-grow"]{
+    background:linear-gradient(150deg,#F27CA2,#EC6E97);
+    border-color:#EC6E97;color:#fff;
+    box-shadow:0 7px 16px rgba(236,110,151,.3);
+  }
+  #tab-r-asset:checked ~ .tabs label[for="tab-r-asset"]{
+    background:linear-gradient(150deg,#F27CA2,#EC6E97);
+    border-color:#EC6E97;color:#fff;
+    box-shadow:0 7px 16px rgba(236,110,151,.3);
+  }
+  /* 키보드로 옮겼을 때 (라디오에 포커스가 가면 해당 label 에 링) */
+  #tab-r-health:focus-visible ~ .tabs label[for="tab-r-health"],
+  #tab-r-life:focus-visible ~ .tabs label[for="tab-r-life"],
+  #tab-r-baby:focus-visible ~ .tabs label[for="tab-r-baby"],
+  #tab-r-work:focus-visible ~ .tabs label[for="tab-r-work"],
+  #tab-r-grow:focus-visible ~ .tabs label[for="tab-r-grow"],
+  #tab-r-asset:focus-visible ~ .tabs label[for="tab-r-asset"]{outline:2px solid #D65A87;outline-offset:2px}
+
+  /* ───────── 본문 ───────── */
+  main{padding-bottom:6px}
+  .panel{display:none;scroll-margin-top:calc(env(safe-area-inset-top, 0px) + 116px);padding-top:18px}
+
+  /* 고른 탭의 패널만 보인다 */
+  #tab-r-health:checked ~ main #panel-health{display:block}
+  #tab-r-life:checked ~ main #panel-life{display:block}
+  #tab-r-baby:checked ~ main #panel-baby{display:block}
+  #tab-r-work:checked ~ main #panel-work{display:block}
+  #tab-r-grow:checked ~ main #panel-growth{display:block}
+  #tab-r-asset:checked ~ main #panel-money{display:block}
+  .panel:focus{outline:none}
+  .panel:focus-visible{outline:2px solid #D65A87;outline-offset:4px;border-radius:14px}
+  .panel-head{display:flex;align-items:baseline;gap:9px;margin:0 0 11px;flex-wrap:wrap}
+  .panel-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#4A333C}
+  .panel-head p{margin:0;font-size:11.5px;color:var(--ink-3);letter-spacing:-.01em}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+
+  .card{
+    position:relative;
+    display:flex;flex-direction:column;gap:9px;
+    padding:16px 16px 17px;
+    border:1px solid var(--line);border-radius:var(--r);
+    background:var(--card);
+    box-shadow:var(--shadow-sm);
+    min-width:0;
+  }
+  .card-head{display:flex;align-items:flex-start;gap:10px}
+  .card-ico{
+    flex:none;width:34px;height:34px;border-radius:12px;
+    display:grid;place-items:center;
+    background:var(--pink-pale);font-size:16px;line-height:1;
+  }
+  .card-head h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+  .card-sub{margin:2px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.45}
+  .count{
+    margin-left:auto;flex:none;
+    padding:4px 9px;border-radius:99px;
+    background:var(--pink-pale);color:#C4477A;
+    font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+
+  .mini-title{margin:7px 0 0;font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--ink-3)}
+  .tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .task{border-bottom:1px dashed #F7E7ED}
+  .tasks .task:last-child{border-bottom:0}
+  .task label{
+    display:flex;align-items:flex-start;gap:11px;
+    padding:8px 2px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .task input[type="checkbox"]{
+    -webkit-appearance:none;appearance:none;
+    flex:none;width:22px;height:22px;margin:1px 0 0;
+    border:2px solid #F0CBD8;border-radius:8px;background:#fff;
+    position:relative;cursor:pointer;
+    transition:background .16s ease,border-color .16s ease,transform .12s ease;
+  }
+  .task input[type="checkbox"]:active{transform:scale(.92)}
+  .task input[type="checkbox"]:checked{background-color:var(--pink);border-color:var(--pink)}
+  .task input[type="checkbox"]:checked::after{
+    content:"";position:absolute;left:6px;top:2px;
+    width:5px;height:10px;
+    border:solid #fff;border-width:0 2px 2px 0;
+    transform:rotate(45deg);
+  }
+  .task input[type="checkbox"]:focus-visible{outline:2px solid #D65A87;outline-offset:3px}
+  .task-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .task-title{font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.02em;transition:color .16s ease}
+  .task-meta{font-size:11.5px;line-height:1.5;color:var(--ink-3)}
+  .task-meta b{color:#C0567F;font-weight:700}
+  .task.is-done .task-title{color:#B5A0A9;text-decoration:line-through;text-decoration-color:#E9B9C9;text-decoration-thickness:1.5px}
+  .task.is-done .task-meta{color:#BCA9B1}
+
+  /* 체크리스트 직접 편집 (JS가 켜진 일반 브라우저에서만 버튼·입력줄이 생김) */
+  .task{display:flex;align-items:center;gap:2px}
+  .task>label{flex:1;min-width:0}
+  .task.is-editing>label{cursor:default}
+  .task.is-editing .task-title{display:block;width:100%}
+  .task-meta:empty{display:none}
+  .task-tools{flex:none;display:flex;align-items:center;gap:3px;padding-left:2px}
+  .task-btn{
+    display:grid;place-items:center;width:27px;height:27px;padding:0;
+    border:1px solid #F3DDE6;border-radius:9px;background:#FFF9FB;color:#B6577F;
+    font:inherit;font-size:11.5px;line-height:1;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .task-btn:active{transform:scale(.94)}
+  .task-btn[data-act="del"]{color:#C58CA0}
+  .task-btn[data-act="save"],.task-btn[data-act="cancel"]{width:auto;padding:0 8px;font-size:10.5px;font-weight:800}
+  .task-btn[data-act="save"]{background:var(--pink);border-color:var(--pink);color:#fff}
+  .task-edit{
+    display:block;width:100%;margin:0;
+    font:inherit;font-size:13px;color:var(--ink);
+    padding:5px 8px;border:1px solid #F0CBD8;border-radius:8px;background:#FFFDFE;
+  }
+  .task-edit:focus{outline:2px solid #F7A9C2;outline-offset:1px}
+  .task-add{display:flex;gap:6px;margin:9px 0 0}
+  .task-add-input{
+    flex:1;min-width:0;font:inherit;font-size:12.5px;color:var(--ink);
+    padding:8px 10px;border:1px dashed #EDD3DE;border-radius:10px;background:#FFFCFD;
+  }
+  .task-add-input::placeholder{color:#BFA6B0}
+  .task-add-input:focus{outline:none;border-style:solid;border-color:#F0BBD0;background:#fff}
+  .task-add-btn{
+    flex:none;padding:0 11px;border:1px solid #F3DDE6;border-radius:10px;background:var(--pink-pale);
+    color:#C4477A;font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  }
+  .task-add-btn:active{transform:scale(.96)}
+
+  .note{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  .tip{
+    margin:2px 0 0;
+    padding:10px 12px;
+    border:1px dashed #F7DCE6;border-radius:13px;
+    background:#FFF8FB;
+    font-size:12px;line-height:1.6;color:var(--ink-2);
+  }
+
+  /* 단오 카드 */
+  .baby-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:2px}
+  .baby-stats div{padding:10px 12px;border-radius:14px;background:#FFF7FA;border:1px solid #FBE7EF}
+  .baby-stats b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em;color:#C0567F;font-variant-numeric:tabular-nums}
+  .baby-stats small{font-size:11px;color:var(--ink-3)}
+  .preg-line{height:7px;border-radius:99px;background:#FCE7EF;overflow:hidden;margin-top:1px}
+  .preg-line span{
+    display:block;height:100%;width:68%;border-radius:99px;
+    background:linear-gradient(90deg,#FBC2D6,#EC6E97);
+    transition:width .9s cubic-bezier(.22,.7,.3,1);
+  }
+
+  /* 이름 후보 */
+  .names{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+  .name-btn{
+    display:flex;flex-direction:column;gap:1px;align-items:flex-start;
+    padding:10px 12px;
+    border:1px solid #F5DFE8;border-radius:14px;background:#FFFBFD;
+    font:inherit;text-align:left;cursor:pointer;
+    transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .name-btn:active{transform:scale(.985)}
+  .name-btn b{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .name-btn small{font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+  .name-btn.is-picked{background:var(--pink-pale);border-color:#F7AFC7;box-shadow:0 0 0 3px #FFF0F5}
+  .name-btn.is-picked b{color:#C4477A}
+  .name-btn:focus-visible{outline:2px solid #D65A87;outline-offset:2px}
+
+  /* 지원금 */
+  .stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#FDF1F5;margin:3px 0 4px}
+  .stack span{display:block;height:100%}
+  .vouchers{list-style:none;margin:0;padding:0}
+  .vouchers li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #F7E7ED}
+  .vouchers li:last-child{border-bottom:0}
+  .v-dot{flex:none;width:9px;height:9px;border-radius:3px;background:var(--c,#EC6E97)}
+  .v-main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .v-main b{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+  .v-main small{font-size:11px;color:var(--ink-3);line-height:1.45}
+  .v-amt{flex:none;font-size:13px;font-weight:800;color:#C0567F;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .count-total{background:#FFF3E4;color:#96671F}
+
+  /* 공통 행 */
+  .rows{list-style:none;margin:0;padding:0}
+  .rows li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #F7E7ED}
+  .rows li:last-child{border-bottom:0}
+  .row-ico{
+    flex:none;width:26px;height:26px;border-radius:9px;
+    display:grid;place-items:center;font-size:12px;font-weight:800;color:#B6577F;
+    background:#FFF5F9;
+  }
+  .row-main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .row-main b{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+  .row-main small{font-size:11px;color:var(--ink-3);line-height:1.45}
+
+  .chip{
+    flex:none;padding:4px 8px;border-radius:8px;
+    font-size:10.5px;font-weight:800;white-space:nowrap;
+    background:#FFF2F7;color:#B6577F;
+  }
+  .chip-done{background:#EAF8F2;color:#2E8A72}
+  .chip-warm{background:#FFF5E6;color:#96671F}
+  .chip-live{background:var(--pink);color:#fff;box-shadow:0 4px 10px rgba(236,110,151,.3)}
+  .chip-quiet{background:#F4F1F3;color:#8D7781}
+
+  .ok-59{
+    display:inline-block;vertical-align:2px;
+    padding:1px 5px;border-radius:6px;
+    font-size:11px;font-weight:800;letter-spacing:0;
+    background:#FFF0F5;color:#C0567F;
+  }
+
+  /* 하이라이트 카드 */
+  .card-highlight{
+    border-color:#F9DCE8;
+    background:linear-gradient(165deg,#FFFFFF 38%,#FFF6FA 100%);
+    box-shadow:0 16px 36px rgba(226,150,178,.16);
+  }
+  .hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1px}
+  .hl-grid div{padding:10px 12px;border-radius:14px;background:#FFF8FB;border:1px solid #FBE7EF}
+  .hl-grid small{display:block;font-size:10.5px;color:var(--ink-3);margin-bottom:2px}
+  .hl-grid b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#4A333C}
+
+  /* 육아휴직 */
+  .leaves{list-style:none;margin:3px 0 0;padding:0;display:flex;flex-direction:column;gap:11px}
+  .leave-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;margin-bottom:5px}
+  .leave-top b{font-size:13px;font-weight:800;color:#C0567F;font-variant-numeric:tabular-nums}
+  .leave-bar{height:8px;border-radius:99px;background:#FDF1F5;overflow:hidden}
+  .leave-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FBC7D8,#EC6E97)}
+  .leaves li:nth-child(2) .leave-bar span{background:linear-gradient(90deg,#FAD3B4,#F0A45E)}
+  .leaves li:nth-child(3) .leave-bar span{background:linear-gradient(90deg,#CFC2EE,#A98FE0)}
+
+  /* 메모 */
+  .memo{
+    width:100%;min-height:104px;
+    padding:12px 13px;
+    border:1px solid #F3DDE6;border-radius:14px;
+    background:#FFFBFD;color:var(--ink);
+    font:inherit;font-size:16px;line-height:1.65;letter-spacing:-.01em;
+    resize:vertical;
+  }
+  .memo::placeholder{color:#C6AEB9}
+  .memo:focus{outline:2px solid #EC6E97;outline-offset:1px;background:#fff}
+  .memo-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .memo-status{font-size:11.5px;color:var(--ink-3);min-height:17px}
+  .memo-status.is-warn{color:#C4477A}
+  .save-btn{
+    flex:none;
+    padding:9px 17px;border:0;border-radius:12px;
+    background:var(--pink);color:#fff;
+    font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;
+    cursor:pointer;box-shadow:0 6px 14px rgba(236,110,151,.28);
+    transition:transform .12s ease,box-shadow .18s ease;
+  }
+  .save-btn:active{transform:scale(.96);box-shadow:0 3px 8px rgba(236,110,151,.26)}
+  .save-btn:focus-visible{outline:2px solid #D65A87;outline-offset:3px}
+
+  /* 캘린더 */
+  .cal{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column}
+  .cal li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #F7E7ED}
+  .cal li:last-child{border-bottom:0}
+  .cal-date{flex:none;width:50px;display:flex;flex-direction:column;gap:1px}
+  .cal-date b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#4A333C;font-variant-numeric:tabular-nums}
+  .cal-date span{font-size:10.5px;font-weight:600;color:var(--ink-3)}
+  .cal-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .cal-title{font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.02em}
+  .cal-meta{font-size:11px;line-height:1.5;color:var(--ink-3)}
+  .cal-meta b{color:#C0567F;font-weight:700}
+  .cal li.is-key .cal-title{font-weight:800}
+  .cal li.is-key .cal-date b{color:var(--pink)}
+  .cal li.is-today .cal-title{color:var(--pink)}
+  .cal-note{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--ink-3)}
+  .cal-note b{color:#B6577F;font-weight:700}
+
+  /* ───────── 일정 (탭 위, 모든 탭에서 보이는 영역) ───────── */
+  .agenda{margin-top:12px}
+  .agenda-head{display:flex;align-items:baseline;gap:7px;margin:0 0 7px}
+  .agenda-head h2{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.03em;color:#4A333C}
+  .agenda-head p{margin:0;font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em}
+  .agenda-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  .card-agenda{padding:11px 13px 12px;gap:5px;border-radius:16px}
+  .card-ico-sm{width:24px;height:24px;border-radius:8px;font-size:12px}
+  .card-agenda .card-head{gap:7px}
+  .card-agenda .card-head h3{font-size:13px;line-height:1.3}
+  .card-agenda .card-sub{font-size:10px;line-height:1.35}
+  .card-agenda .count{font-size:10px;padding:2px 7px}
+  .cal-compact{margin-top:1px}
+  .cal-compact li{padding:4px 0;gap:7px;align-items:center}
+  .cal-compact .cal-date{width:auto;min-width:44px;flex-direction:row;align-items:baseline;gap:3px}
+  .cal-compact .cal-date b{font-size:11px}
+  .cal-compact .cal-date span{font-size:9px}
+  .cal-compact .cal-body{flex-direction:row;align-items:baseline;gap:4px;flex-wrap:wrap}
+  .cal-compact .cal-title{font-size:12px;line-height:1.35}
+  .cal-compact .cal-meta{font-size:10px;line-height:1.35}
+  .cal-compact .chip{font-size:9px;padding:2px 5px}
+  .card-agenda .cal-note{margin-top:3px;font-size:9.5px;line-height:1.45}
+
+  .foot{
+    padding:28px 18px calc(env(safe-area-inset-bottom, 0px) + 32px);
+    text-align:center;font-size:11.5px;line-height:1.8;color:#B79EA9;
+  }
+  .foot p{margin:0}
+  .foot-sub{font-size:10.5px;letter-spacing:.04em;color:#C9B4BD}
+
+  /* ───────── 반응형 ───────── */
+  @media (min-width:560px){
+    .names{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (min-width:720px){
+    .wrap{padding:0 24px}
+    .hero{padding-top:40px}
+    .brief{padding:21px 24px 19px;margin-top:18px}
+    .tabs{margin-top:18px;padding-left:24px;padding-right:24px}
+    .tabs-inner{max-width:calc(var(--wrap) - 48px);grid-template-columns:repeat(6,1fr);gap:8px}
+    .tab{min-height:44px;font-size:14px}
+    .panel{scroll-margin-top:86px;padding-top:22px}
+    .panel-head h2{font-size:17px}
+    .grid{grid-template-columns:1fr 1fr;gap:14px}
+    .card-wide{grid-column:1 / -1}
+    .card{padding:18px 19px 19px}
+    .agenda{margin-top:18px}
+    .agenda-grid{grid-template-columns:1fr 1fr;gap:14px}
+    .card-agenda{padding:15px 17px 16px}
+    .card-agenda .card-head h3{font-size:14px}
+    .cal-compact .cal-title{font-size:13px}
+    .cal-compact .cal-meta{font-size:11px}
+    .hl-grid{grid-template-columns:repeat(4,1fr)}
+    .leaves{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .brief-lines{margin-top:15px;padding-top:15px}
+  }
+  @media (min-width:980px){
+    .brief{padding:24px 26px 21px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<!-- 탭 상태를 쥐는 라디오 6개 — .tabs / main 과 같은 부모(body)의 형제 -->
+<input type="radio" name="office-tab" id="tab-r-health" class="tab-radio" value="health" data-panel="panel-health" checked>
+<input type="radio" name="office-tab" id="tab-r-life" class="tab-radio" value="life" data-panel="panel-life">
+<input type="radio" name="office-tab" id="tab-r-baby" class="tab-radio" value="baby" data-panel="panel-baby">
+<input type="radio" name="office-tab" id="tab-r-work" class="tab-radio" value="work" data-panel="panel-work">
+<input type="radio" name="office-tab" id="tab-r-grow" class="tab-radio" value="grow" data-panel="panel-growth">
+<input type="radio" name="office-tab" id="tab-r-asset" class="tab-radio" value="asset" data-panel="panel-money">
+
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">삐꾸리 비서실</p>
+    <h1>민지 님의 오늘 브리핑</h1>
+    <p class="hero-sub">이번 주 일정은 위에, 나머지 챙길 일은 여섯 탭에 담았어요</p>
+
+    <section class="brief" aria-labelledby="briefTitle">
+      <h2 class="sr-only" id="briefTitle">오늘 브리핑</h2>
+      <div class="brief-top">
+        <p class="brief-date" id="todayDate">2026년 12월 2일 (수)</p>
+        <span class="brief-tag">오늘</span>
+      </div>
+
+      <div class="dday">
+        <div class="dday-left">
+          <span class="dday-num" id="ddayNum">D-90</span>
+          <span class="dday-label" id="ddayLabel">단오 만나기까지</span>
+        </div>
+        <div class="dday-right">
+          <b id="dueLabel">2027.03.02 (화)</b>
+          <span id="gestText">임신 27주 1일</span>
+        </div>
+      </div>
+
+      <div class="pregbar" aria-hidden="true"><span id="pregFill"></span></div>
+
+      <div class="badges">
+        <span class="badge badge-pink" id="weekBadge">임신 27주 차</span>
+        <span class="badge badge-cream">여아 · 태명 단오</span>
+        <span class="badge badge-soft">조정된 예정일 반영</span>
+      </div>
+
+      <ul class="brief-lines">
+        <li>
+          <span class="bl-tag">이번 주</span>
+          <span class="bl-text"><b>금 12/04 15:30</b> 반포124 분양가 재심의 결과 확인 · 토·일 결혼식 2건·청모 1건</span>
+        </li>
+        <li>
+          <span class="bl-tag">이번 달</span>
+          <span class="bl-text"><b>12월 초</b>까지 육아휴직 기간 결정 (6개월 / 9~10개월 / 12개월)</span>
+        </li>
+        <li>
+          <span class="bl-tag">건강</span>
+          <span class="bl-text"><b>12/19</b> 진료 시 백일해(Tdap) 접종 예정</span>
+        </li>
+        <li>
+          <span class="bl-tag">일정</span>
+          <span class="bl-text"><b>12/12</b> 천문대 관람 · 환불 마감 12/11 16:00</span>
+        </li>
+      </ul>
+
+      <div class="jump">
+        <label class="jump-btn" for="tab-r-health"><span aria-hidden="true">🩺</span>건강</label>
+        <label class="jump-btn" for="tab-r-life"><span aria-hidden="true">🧺</span>생활</label>
+        <label class="jump-btn" for="tab-r-baby"><span aria-hidden="true">🍼</span>육아</label>
+        <label class="jump-btn" for="tab-r-work"><span aria-hidden="true">💼</span>회사</label>
+        <label class="jump-btn" for="tab-r-grow"><span aria-hidden="true">🌱</span>자기계발</label>
+        <label class="jump-btn" for="tab-r-asset"><span aria-hidden="true">🏙️</span>자산</label>
+      </div>
+    </section>
+  </div>
+</header>
+
+<!-- ═══════════ 일정 — 탭과 상관없이 늘 보이는 영역 ═══════════ -->
+<section class="wrap agenda" aria-labelledby="agendaTitle">
+  <div class="agenda-head">
+    <h2 id="agendaTitle">일정</h2>
+    <p>이번 주 · 12월</p>
+  </div>
+  <div class="agenda-grid">
+
+      <article class="card card-agenda">
+        <div class="card-head">
+          <span class="card-ico card-ico-sm" aria-hidden="true">📅</span>
+          <div>
+            <h3>이번 주 일정</h3>
+            <p class="card-sub">12/01 ~ 12/06 · 캘린더 기준</p>
+          </div>
+          <span class="count">6</span>
+        </div>
+        <ul class="cal cal-compact">
+          <li>
+            <div class="cal-date"><b>12.01</b><span>화</span></div>
+            <div class="cal-body"><span class="cal-title">필라테스</span><span class="cal-meta">오후 1:00</span></div>
+            <span class="chip chip-done">완료</span>
+          </li>
+          <li class="is-today">
+            <div class="cal-date"><b>12.02</b><span>수</span></div>
+            <div class="cal-body"><span class="cal-title">오늘은 일정 없음</span><span class="cal-meta">비어 있는 하루</span></div>
+            <span class="chip chip-quiet">오늘</span>
+          </li>
+          <li class="is-key">
+            <div class="cal-date"><b>12.04</b><span>금</span></div>
+            <div class="cal-body"><span class="cal-title">반포124 분양가 재심의 결과</span><span class="cal-meta">오후 3:30 · 결과 알림 예약됨</span></div>
+            <span class="chip chip-live">알림</span>
+          </li>
+          <li>
+            <div class="cal-date"><b>12.05</b><span>토</span></div>
+            <div class="cal-body"><span class="cal-title">지나 결혼식</span><span class="cal-meta">오전 11:00</span></div>
+          </li>
+          <li>
+            <div class="cal-date"><b>12.06</b><span>일</span></div>
+            <div class="cal-body"><span class="cal-title">지연 결혼식</span><span class="cal-meta">오전 11:30</span></div>
+          </li>
+          <li>
+            <div class="cal-date"><b>12.06</b><span>일</span></div>
+            <div class="cal-body"><span class="cal-title">슬지 청모</span><span class="cal-meta">오후 6:00</span></div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card card-agenda">
+        <div class="card-head">
+          <span class="card-ico card-ico-sm" aria-hidden="true">🗓️</span>
+          <div>
+            <h3>12월 예정 일정</h3>
+            <p class="card-sub">12/12 이후 · 이번 주와 따로</p>
+          </div>
+          <span class="count">7</span>
+        </div>
+        <ul class="cal cal-compact">
+          <li>
+            <div class="cal-date"><b>12.12</b><span>토</span></div>
+            <div class="cal-body"><span class="cal-title">대학 동기 모임</span><span class="cal-meta">낮 12:00</span></div>
+          </li>
+          <li class="is-key">
+            <div class="cal-date"><b>12.12</b><span>토</span></div>
+            <div class="cal-body"><span class="cal-title">도심 속 별빛산책</span><span class="cal-meta">오후 7:30 · 시립서울천문대 · <b>환불 마감 12/11 16:00</b></span></div>
+          </li>
+          <li>
+            <div class="cal-date"><b>12.13</b><span>일</span></div>
+            <div class="cal-body"><span class="cal-title">솜이 청모</span><span class="cal-meta">오후 6:00</span></div>
+          </li>
+          <li>
+            <div class="cal-date"><b>12.18</b><span>금</span></div>
+            <div class="cal-body"><span class="cal-title">갱신 면허증 수령</span><span class="cal-meta">종일 · 운전면허시험장</span></div>
+          </li>
+          <li>
+            <div class="cal-date"><b>12.19</b><span>토</span></div>
+            <div class="cal-body"><span class="cal-title">미래와희망</span><span class="cal-meta">오전 10:10 · <b>백일해(Tdap) 접종 예정</b></span></div>
+          </li>
+          <li>
+            <div class="cal-date"><b>12.21</b><span>월–화</span></div>
+            <div class="cal-body"><span class="cal-title">엄마랑 망구 여행</span><span class="cal-meta">종일 · 1박 2일</span></div>
+          </li>
+          <li>
+            <div class="cal-date"><b>12.25</b><span>금</span></div>
+            <div class="cal-body"><span class="cal-title">알레그로</span><span class="cal-meta">오후 6:00</span></div>
+          </li>
+        </ul>
+        <p class="cal-note">초대는 <b>수락한 일정만</b> 담았어요. 아직 응답하지 않은 초대가 5건 있는데, 제목에 개인적인 내용이 있어 여기엔 싣지 않았고 네이버 캘린더에서 확인할 수 있어요.</p>
+      </article>
+
+</div>
+</section>
+
+
+<div class="tabs" role="group" aria-label="비서실 카테고리">
+  <div class="tabs-inner">
+    <label class="tab" for="tab-r-health" id="tab-health">건강</label>
+    <label class="tab" for="tab-r-life" id="tab-life">생활</label>
+    <label class="tab" for="tab-r-baby" id="tab-baby">육아</label>
+    <label class="tab" for="tab-r-work" id="tab-work">회사</label>
+    <label class="tab" for="tab-r-grow" id="tab-growth">자기계발</label>
+    <label class="tab" for="tab-r-asset" id="tab-money">자산</label>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+
+  <!-- ═══════════ 건강 ═══════════ -->
+  <section class="panel" id="panel-health" aria-labelledby="tab-health" tabindex="0">
+    <div class="panel-head"><h2>건강</h2><p>단오와 내 몸 상태</p></div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🍼</span>
+          <div>
+            <h3>단오</h3>
+            <p class="card-sub">여아 · 예정일 2027년 3월 2일</p>
+          </div>
+        </div>
+        <div class="baby-stats">
+          <div><b id="pregWeeks">27주 1일</b><small>지금 임신 기간</small></div>
+          <div><b id="leftDays">90일</b><small>만나기까지</small></div>
+        </div>
+        <div class="preg-line" aria-hidden="true"><span id="pregFill2"></span></div>
+        <p class="note">예정일이 3월 2일로 조정돼 D-90이에요. 27주 차, 몸이 한결 무거워지는 시기예요.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🩺</span>
+          <div>
+            <h3>백일해(Tdap) 접종</h3>
+            <p class="card-sub">12/19(토) 10:10 · 미래와희망 진료 시</p>
+          </div>
+          <span class="count" data-progress>0/2</span>
+        </div>
+        <ul class="tasks" data-list="health-tdap">
+          <li class="task" data-id="health-tdap-book">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">진료 때 같이 접종</span>
+                <span class="task-meta">예방접종 수첩 챙기기</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="health-tdap-note">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">남편 접종 여부 · 비용 확인</span>
+                <span class="task-meta">접수할 때 함께 물어보기</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+        <p class="tip">12/19은 29주 4일 차로 권장 기간(27~36주)에 들어요. 임신 중 Tdap은 태어날 단오에게 항체를 건네는 접종이에요.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🧘‍♀️</span>
+          <div>
+            <h3>이번 주 건강 일정</h3>
+            <p class="card-sub">필라테스 · 다음 진료</p>
+          </div>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="row-ico" aria-hidden="true">🤸‍♀️</span>
+            <div class="row-main"><b>필라테스</b><small>12/01(화) 13:00</small></div>
+            <span class="chip chip-done">완료</span>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">🏥</span>
+            <div class="row-main"><b>미래와희망</b><small>12/19(토) 10:10</small></div>
+            <span class="chip">예정</span>
+          </li>
+        </ul>
+        <p class="note">필라테스는 12/01에 마쳤고, 다음 진료는 12/19(토) 오전이에요.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🌿</span>
+          <div>
+            <h3>컨디션 케어</h3>
+            <p class="card-sub">유당불내증 · 속 편한 쪽으로</p>
+          </div>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="row-ico" aria-hidden="true">🥛</span>
+            <div class="row-main"><b>우유 대신 오트·아몬드</b><small>요거트보다 상큼한 과일 음료가 편해요</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">🍚</span>
+            <div class="row-main"><b>아침은 부드럽게</b><small>두부 계란죽 · 바나나 오트밀죽</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">💧</span>
+            <div class="row-main"><b>물 자주, 많이 걸은 날은 쉬기</b><small>다리 올려두고 짧게라도 눕기</small></div>
+          </li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ 생활 ═══════════ -->
+  <section class="panel" id="panel-life" aria-labelledby="tab-life" tabindex="0">
+    <div class="panel-head"><h2>생활</h2><p>중고거래 · 정산 · 메모</p></div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🥕</span>
+          <div>
+            <h3>당근 판매글</h3>
+            <p class="card-sub">7건 초안 정리됨</p>
+          </div>
+          <span class="count" data-progress>0/3</span>
+        </div>
+        <ul class="tasks" data-list="life-secondhand">
+          <li class="task" data-id="life-carrot-post">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">판매글 7건 올리기</span>
+                <span class="task-meta">정리해 둔 사진·설명 그대로</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="life-carrot-box">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">반값택배 예약</span>
+                <span class="task-meta">무게·크기 확인 후 예약</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="life-carrot-pack">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">포장 재료 챙기기</span>
+                <span class="task-meta">박스 · 완충재 · 테이프</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card card-wide">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">💚</span>
+          <div>
+            <h3>네이버페이 정산</h3>
+            <p class="card-sub">구매확정 · 포토리뷰</p>
+          </div>
+          <span class="chip chip-done">완료</span>
+        </div>
+        <ul class="rows">
+          <li>
+            <div class="row-main"><b>컬리N마트 10건 구매확정 · 포토리뷰</b><small>12/02 마무리</small></div>
+            <span class="v-amt">+738원</span>
+          </li>
+        </ul>
+        <p class="note">적립된 포인트는 다음 장보기에 쓰면 돼요.</p>
+      </article>
+
+      <article class="card card-wide">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">📝</span>
+          <div>
+            <h3>짧은 메모</h3>
+            <p class="card-sub">이 기기의 브라우저에만 저장돼요</p>
+          </div>
+        </div>
+        <label class="sr-only" for="memo">메모</label>
+        <textarea id="memo" class="memo" rows="4" placeholder="예) 단오 이름은 은솔이 좋은데 한 번 더 생각해 보기"></textarea>
+        <div class="memo-foot">
+          <span class="memo-status" id="memoStatus" role="status"></span>
+          <button class="save-btn" id="memoSave" type="button">저장</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ 육아 ═══════════ -->
+  <section class="panel" id="panel-baby" aria-labelledby="tab-baby" tabindex="0">
+    <div class="panel-head"><h2>육아</h2><p>단오 맞이 준비</p></div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🩷</span>
+          <div>
+            <h3>이름 후보</h3>
+            <p class="card-sub">마음에 드는 이름을 눌러 표시해 두세요</p>
+          </div>
+        </div>
+        <div class="names">
+          <button class="name-btn" type="button" data-name="은솔" aria-pressed="false"><b>송은솔</b><small>宋銀率</small></button>
+          <button class="name-btn" type="button" data-name="은채" aria-pressed="false"><b>송은채</b><small>&nbsp;</small></button>
+          <button class="name-btn" type="button" data-name="은빛" aria-pressed="false"><b>송은빛</b><small>&nbsp;</small></button>
+          <button class="name-btn" type="button" data-name="아람" aria-pressed="false"><b>송아람</b><small>&nbsp;</small></button>
+        </div>
+        <p class="note" id="nameNote">아직 마음에 드는 이름을 골라 두지 않았어요.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">💳</span>
+          <div>
+            <h3>받을 수 있는 지원금</h3>
+            <p class="card-sub">네 가지는 서로 별개로 쓸 수 있어요</p>
+          </div>
+          <span class="count count-total">최대 500만</span>
+        </div>
+        <div class="stack" aria-hidden="true">
+          <span style="width:20%;background:#EC6E97"></span>
+          <span style="width:40%;background:#F2A45E"></span>
+          <span style="width:20%;background:#7FCBB9"></span>
+          <span style="width:20%;background:#AE9BE0"></span>
+        </div>
+        <ul class="vouchers">
+          <li>
+            <span class="v-dot" style="--c:#EC6E97" aria-hidden="true"></span>
+            <div class="v-main"><b>국민행복카드 · 진료비</b><small>병원·약국 전용</small></div>
+            <span class="v-amt">100만</span>
+          </li>
+          <li>
+            <span class="v-dot" style="--c:#F2A45E" aria-hidden="true"></span>
+            <div class="v-main"><b>첫만남이용권</b><small>출생신고 후 · 실물 카드 일시불</small></div>
+            <span class="v-amt">200만</span>
+          </li>
+          <li>
+            <span class="v-dot" style="--c:#7FCBB9" aria-hidden="true"></span>
+            <div class="v-main"><b>강남구 산후건강관리</b><small>개인 결제 후 현금 환급</small></div>
+            <span class="v-amt">최대 100만</span>
+          </li>
+          <li>
+            <span class="v-dot" style="--c:#AE9BE0" aria-hidden="true"></span>
+            <div class="v-main"><b>서울시 산후조리경비</b><small>마사지·한약·운동 등</small></div>
+            <span class="v-amt">100만</span>
+          </li>
+        </ul>
+        <p class="tip">산후도우미는 개인 카드로 먼저 결제하고 강남구 환급을 신청하면, 서울시 바우처 100만 원은 산후 관리에 따로 쓸 수 있어요.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">📋</span>
+          <div>
+            <h3>준비 현황 &amp; 알림</h3>
+            <p class="card-sub">체크리스트 시트는 정리돼 있어요</p>
+          </div>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="row-ico" aria-hidden="true">✅</span>
+            <div class="row-main"><b>남편 체크리스트</b><small>65개 항목 · 구글 시트</small></div>
+            <span class="chip chip-done">완료</span>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">✅</span>
+            <div class="row-main"><b>출산가방 체크리스트</b><small>34개 항목 · 구글 시트</small></div>
+            <span class="chip chip-done">완료</span>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">🎁</span>
+            <div class="row-main"><b>하기스 허그박스</b><small>배송비 부담형 · 신청 알림</small></div>
+            <span class="chip">2027.01.15</span>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">🤱</span>
+            <div class="row-main"><b>산후도우미 신청</b><small>정부지원 · 신청 알림</small></div>
+            <span class="chip">2027.01.21</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🏫</span>
+          <div>
+            <h3>2028년 3월 어린이집</h3>
+            <p class="card-sub">신학기 입소까지 이어지는 순서</p>
+          </div>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="row-ico" aria-hidden="true">1</span>
+            <div class="row-main"><b>출생 · 주민번호 발급</b><small>2027년 2월 말 ~ 3월 초</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">2</span>
+            <div class="row-main"><b>입소대기 신청</b><small>주민번호 나오는 즉시 · 최대 3곳 동시 대기</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">3</span>
+            <div class="row-main"><b>2028년 3월 신학기 입소</b><small>적응 기간 1~3주</small></div>
+          </li>
+        </ul>
+        <p class="tip">입소대기 신청은 주민번호가 나오는 즉시가 가장 좋아요. 희망 어린이집 3곳을 미리 정해 두면 신청이 빨라져요.</p>
+      </article>
+
+      <article class="card card-wide">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🧸</span>
+          <div>
+            <h3>아기방 가구 배치</h3>
+            <p class="card-sub">좌측 상단 침실(확장) · 447.5 × 264.5cm</p>
+          </div>
+          <span class="chip chip-warm">검토 중</span>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="row-ico" aria-hidden="true">🛏️</span>
+            <div class="row-main"><b>안데르센 솔라 데이베드</b><small>SS 120 × 212cm · 이지도어 180도</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">🗄️</span>
+            <div class="row-main"><b>한샘 샘키즈 수납장</b><small>870 또는 1305 · 붙박이장과 간격 보기</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">📐</span>
+            <div class="row-main"><b>배치도 v2 · 1안 추천</b><small>침대는 아래 벽, 수납은 위 벽 → 붙박이장 앞 73cm · 통로 111cm</small></div>
+          </li>
+        </ul>
+        <p class="tip">오른쪽 위 붙박이장(165 × 62cm)은 고정이라 문 열림 60cm를 비워야 해요. 남은 건 가구 주문과 최종 배치 확정이에요.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ 회사 ═══════════ -->
+  <section class="panel" id="panel-work" aria-labelledby="tab-work" tabindex="0">
+    <div class="panel-head"><h2>회사</h2><p>휴직과 복직 사이</p></div>
+    <div class="grid">
+
+      <article class="card card-wide card-highlight">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">💼</span>
+          <div>
+            <h3>육아휴직 기간, 12월 초까지</h3>
+            <p class="card-sub">단독 수령 기준 · 정부 급여 상한</p>
+          </div>
+          <span class="chip chip-warm">12월 초 마감</span>
+        </div>
+        <ul class="leaves">
+          <li>
+            <div class="leave-top"><span>6개월 · 조기 복직</span><b>1,350만</b></div>
+            <div class="leave-bar"><span style="width:58%"></span></div>
+          </li>
+          <li>
+            <div class="leave-top"><span>9~10개월 · 절충</span><b>1,830~1,990만</b></div>
+            <div class="leave-bar"><span style="width:86%"></span></div>
+          </li>
+          <li>
+            <div class="leave-top"><span>12개월 · 풀 휴직</span><b>2,310만</b></div>
+            <div class="leave-bar"><span style="width:100%"></span></div>
+          </li>
+        </ul>
+        <p class="tip">2028년 3월 어린이집 신학기와 적응 기간(1~3주)까지 생각하면 9~10개월이 가장 무리 없어요. 사내 조기복직 규정을 먼저 확인해 두면 선택이 쉬워져요.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">✅</span>
+          <div>
+            <h3>결정 전에 확인</h3>
+            <p class="card-sub">세 가지만 정리하면 끝나요</p>
+          </div>
+          <span class="count" data-progress>0/3</span>
+        </div>
+        <ul class="tasks" data-list="work-leave">
+          <li class="task" data-id="work-rule">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">사내 조기복직 규정 확인</span>
+                <span class="task-meta">복직 가능 시점 · 조건</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="work-calc">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">세 안의 급여 차이 비교</span>
+                <span class="task-meta">6개월 1,350만 ~ 12개월 2,310만</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="work-daycare">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">어린이집 입소 시점 맞추기</span>
+                <span class="task-meta">2028년 3월 신학기 · 적응 1~3주</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🕰️</span>
+          <div>
+            <h3>임산기 단축 근무</h3>
+            <p class="card-sub">지금은 단축 근무 중이에요</p>
+          </div>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="row-ico" aria-hidden="true">📅</span>
+            <div class="row-main"><b>단축 근무 기간</b><small>출산 전까지 이어서</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">📝</span>
+            <div class="row-main"><b>12월 초 휴직 신청</b><small>기간을 정한 뒤 바로 제출</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">📦</span>
+            <div class="row-main"><b>인계할 업무 정리</b><small>새 팀원에게 넘길 목록</small></div>
+          </li>
+        </ul>
+        <p class="note">회사 이름·급여 같은 내용은 이 화면에 담지 않았어요.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ 자기계발 ═══════════ -->
+  <section class="panel" id="panel-growth" aria-labelledby="tab-growth" tabindex="0">
+    <div class="panel-head"><h2>자기계발</h2><p>블로그 · 올빛 · 기록</p></div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">✍️</span>
+          <div>
+            <h3>블로그 (alal626)</h3>
+            <p class="card-sub">원고는 완료 · 업로드만 남았어요</p>
+          </div>
+          <span class="count" data-progress>0/3</span>
+        </div>
+        <ul class="tasks" data-list="growth-blog">
+          <li class="task" data-id="growth-upload">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">파일럿 원고 업로드</span>
+                <span class="task-meta">임산부 지원금 정리 글</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="growth-ad">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">수익화 신청</span>
+                <span class="task-meta">애드포스트 · 업로드 후 바로</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="growth-plan">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">다음 글 주제 3개 적어두기</span>
+                <span class="task-meta">청약 · 바우처 · 출산 준비</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🛍️</span>
+          <div>
+            <h3>올빛 · AI 부업</h3>
+            <p class="card-sub">내 브랜드와 트래픽이 남는 쪽으로</p>
+          </div>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="row-ico" aria-hidden="true">🌐</span>
+            <div class="row-main"><b>트래픽 축</b><small>블로그·숏폼을 모아 공동구매로 잇기</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">📦</span>
+            <div class="row-main"><b>제품 축</b><small>직접 겪은 육아 불편 → 올빛 신제품</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">🎯</span>
+            <div class="row-main"><b>이번 달 시작할 하나</b><small>블로그 글 3편 vs 제품 리서치</small></div>
+          </li>
+        </ul>
+        <p class="tip">둘을 한꺼번에 하기보다, 이번 달은 블로그로 트래픽을 먼저 쌓고 다음 달에 제품 쪽을 보는 순서가 편해요.</p>
+      </article>
+
+      <article class="card card-wide">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🌱</span>
+          <div>
+            <h3>12월 회고 · 기록</h3>
+            <p class="card-sub">2021년부터 이어온 기록 루틴</p>
+          </div>
+          <span class="count" data-progress>0/3</span>
+        </div>
+        <ul class="tasks" data-list="growth-review">
+          <li class="task" data-id="growth-goal">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">12월 목표 점검</span>
+                <span class="task-meta">휴직 준비 · 12월 계획 점검</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="growth-review">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">월간 회고 쓰기</span>
+                <span class="task-meta">12월 마지막 주에 한 번</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="growth-close">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">2026년 결산 정리</span>
+                <span class="task-meta">건강 · 커리어 · 성장 · 재무 · 관계</span>
+              </span>
+            </label>
+          </li>
+        </ul>
+        <p class="note">올해는 휴직 준비와 단오 맞이 준비가 가장 컸던 해예요.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ 자산 ═══════════ -->
+  <section class="panel" id="panel-money" aria-labelledby="tab-money" tabindex="0">
+    <div class="panel-head"><h2>자산</h2><p>청약과 이번 달 정산</p></div>
+    <div class="grid">
+
+      <article class="card card-wide card-highlight">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🏙️</span>
+          <div>
+            <h3>디에이치 반포124 <span class="ok-59">59㎡</span></h3>
+            <p class="card-sub">이번 주 금요일, 분양가 재심의</p>
+          </div>
+          <span class="chip chip-live">12/04</span>
+        </div>
+        <div class="hl-grid">
+          <div><small>재심의</small><b>12/04(금) 14:00</b></div>
+          <div><small>결과 확인 알림</small><b>15:30 예약됨</b></div>
+          <div><small>예상 분양가</small><b>22.5~23.75억</b></div>
+          <div><small>입주 예정</small><b>2027.11</b></div>
+        </div>
+        <p class="tip">통과하면 12월 중순~말 모집공고로 이어져요. 공고문이 나오면 층별 가격과 계약금 비율을 함께 확인해 드릴게요.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🏠</span>
+          <div>
+            <h3>전셋집 매매 타진</h3>
+            <p class="card-sub">역삼래미안 · 갱신청구권 사용 중</p>
+          </div>
+          <span class="chip chip-warm">검토</span>
+        </div>
+        <ul class="rows">
+          <li>
+            <span class="row-ico" aria-hidden="true">📅</span>
+            <div class="row-main"><b>2027년 6월 매매 타진</b><small>지금 살고 있는 집</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">🔎</span>
+            <div class="row-main"><b>먼저 볼 것</b><small>집주인 의향 · 요즘 시세</small></div>
+          </li>
+          <li>
+            <span class="row-ico" aria-hidden="true">💵</span>
+            <div class="row-main"><b>자금 연결</b><small>전세대출 · 보증금 반환 시점</small></div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span class="card-ico" aria-hidden="true">🧾</span>
+          <div>
+            <h3>중고 정산</h3>
+            <p class="card-sub">알라딘 중고매입 3권</p>
+          </div>
+          <span class="chip chip-done">입금 완료</span>
+        </div>
+        <ul class="rows">
+          <li>
+            <div class="row-main"><b>알라딘 중고매입 3권</b><small>정산 입금 확인</small></div>
+            <span class="v-amt">6,200원</span>
+          </li>
+        </ul>
+        <p class="note">매입 정산은 입금까지 확인했어요.</p>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>삐꾸리 비서실 · 민지 님의 작은 대시보드</p>
+  <p class="foot-sub">v0.3 · 2026.12.02 · 예정일 2027.03.02 기준</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  };
+
+  function getSaved(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function setSaved(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+
+  var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  var DAY = 86400000;
+
+  /* ── 오늘 날짜 · D-Day · 임신 주차 ── */
+  var dueDate = new Date(2027, 2, 2);            /* 조정된 예정일 2027-03-02 */
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var daysLeft = Math.round((dueDate - today) / DAY);
+
+  var dateEl = $('#todayDate');
+  if (dateEl) {
+    dateEl.textContent = today.getFullYear() + '년 ' + (today.getMonth() + 1) + '월 ' +
+      today.getDate() + '일 (' + WEEKDAYS[today.getDay()] + ')';
+  }
+
+  var dueLabel = $('#dueLabel');
+  if (dueLabel) {
+    dueLabel.textContent =
+      dueDate.getFullYear() + '.' +
+      ('0' + (dueDate.getMonth() + 1)).slice(-2) + '.' +
+      ('0' + dueDate.getDate()).slice(-2) +
+      ' (' + WEEKDAYS[dueDate.getDay()] + ')';
+  }
+
+  var ddayNum = $('#ddayNum');
+  var ddayLabel = $('#ddayLabel');
+  var gestText = $('#gestText');
+  var weekBadge = $('#weekBadge');
+  var pregFill = $('#pregFill');
+  var pregFill2 = $('#pregFill2');
+  var pregWeeks = $('#pregWeeks');
+  var leftDays = $('#leftDays');
+
+  if (daysLeft > 0) {
+    if (ddayNum) ddayNum.textContent = 'D-' + daysLeft;
+    if (ddayLabel) ddayLabel.textContent = '단오 만나기까지';
+  } else if (daysLeft === 0) {
+    if (ddayNum) ddayNum.textContent = 'D-DAY';
+    if (ddayLabel) ddayLabel.textContent = '오늘이 그날이에요';
+  } else {
+    if (ddayNum) ddayNum.textContent = 'D+' + Math.abs(daysLeft);
+    if (ddayLabel) ddayLabel.textContent = '단오와 함께한 지';
+  }
+
+  var daysPregnant = 280 - daysLeft;
+  var pregWeek = Math.floor(daysPregnant / 7);
+  var pregDay = daysPregnant % 7;
+  var pregPct = Math.max(0, Math.min(100, (daysPregnant / 280) * 100));
+
+  if (daysLeft > 0) {
+    if (gestText) gestText.textContent = '임신 ' + pregWeek + '주 ' + pregDay + '일';
+    if (weekBadge) weekBadge.textContent = '임신 ' + pregWeek + '주 차';
+    if (pregWeeks) pregWeeks.textContent = pregWeek + '주 ' + pregDay + '일';
+  } else {
+    if (gestText) gestText.textContent = '단오와 함께 ' + Math.abs(daysLeft) + '일째';
+    if (weekBadge) weekBadge.textContent = '단오와 함께하는 중';
+    if (pregWeeks) pregWeeks.textContent = daysLeft === 0 ? '오늘이에요' : 'D+' + Math.abs(daysLeft);
+  }
+  if (leftDays) {
+    leftDays.textContent = daysLeft > 0 ? daysLeft + '일' : (daysLeft === 0 ? '오늘' : '태어났어요');
+  }
+  if (pregFill) pregFill.style.width = pregPct + '%';
+  if (pregFill2) pregFill2.style.width = pregPct + '%';
+
+  /* ── 탭 전환 보조 ──
+     탭 전환 자체는 CSS(:checked + label)가 처리하므로 JS 없이도 동작한다.
+     여기서는 일반 브라우저에서 탭을 바꿨을 때 새 패널 머리로 스크롤해 주는 일만 한다. */
+  var tabBar = $('.tabs');
+  $$('.tab-radio').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      if (!radio.checked) return;
+      var target = document.getElementById(radio.getAttribute('data-panel')) || tabBar;
+      if (target && target.scrollIntoView) {
+        try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+    });
+  });
+
+  /* ── 체크리스트 (localStorage) ──
+     기본 항목은 HTML에 그대로 있어 JS가 꺼져 있어도 보인다.
+     JS가 켜진 일반 브라우저에서만 항목마다 ✎/✕ 버튼과 '+ 추가' 입력줄이 붙는다. */
+  var CHECK_KEY = 'ppk.office.checks.v2';
+  var LISTS_KEY = 'ppk.office.lists.v1';
+  var checks = {};
+  var savedLists = {};
+  try { checks = JSON.parse(getSaved(CHECK_KEY) || '{}') || {}; } catch (e) { checks = {}; }
+  try { savedLists = JSON.parse(getSaved(LISTS_KEY) || '{}') || {}; } catch (e) { savedLists = {}; }
+
+  function uid() {
+    return 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  }
+
+  function readItem(li) {
+    var t = $('.task-title', li), m = $('.task-meta', li), i = $('input', li);
+    return {
+      id: li.getAttribute('data-id') || uid(),
+      title: t ? t.textContent : '',
+      meta: m ? m.textContent : '',
+      done: !!(i && i.checked)
+    };
+  }
+
+  function buildTools() {
+    var box = document.createElement('span');
+    box.className = 'task-tools';
+    var edit = document.createElement('button');
+    edit.type = 'button'; edit.className = 'task-btn';
+    edit.setAttribute('data-act', 'edit'); edit.setAttribute('aria-label', '할 일 수정');
+    edit.textContent = '✎';
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'task-btn';
+    del.setAttribute('data-act', 'del'); del.setAttribute('aria-label', '할 일 삭제');
+    del.textContent = '✕';
+    box.appendChild(edit); box.appendChild(del);
+    return box;
+  }
+
+  function buildTask(item) {
+    var li = document.createElement('li');
+    li.className = 'task';
+    li.setAttribute('data-id', item.id);
+    if (item.done) li.classList.add('is-done');
+
+    var label = document.createElement('label');
+    var input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = !!item.done;
+
+    var body = document.createElement('span');
+    body.className = 'task-body';
+    var title = document.createElement('span');
+    title.className = 'task-title';
+    title.textContent = item.title;
+    var meta = document.createElement('span');
+    meta.className = 'task-meta';
+    meta.textContent = item.meta || '';
+    body.appendChild(title); body.appendChild(meta);
+
+    label.appendChild(input); label.appendChild(body);
+    li.appendChild(label);
+    li.appendChild(buildTools());
+    return li;
+  }
+
+  function startEdit(li) {
+    if (li.classList.contains('is-editing')) return;
+    var title = $('.task-title', li), meta = $('.task-meta', li);
+    li._before = readItem(li);
+    li.classList.add('is-editing');
+
+    if (title) {
+      title.textContent = '';
+      var ti = document.createElement('input');
+      ti.type = 'text'; ti.className = 'task-edit'; ti.value = li._before.title;
+      ti.setAttribute('aria-label', '할 일'); ti.maxLength = 80;
+      title.appendChild(ti);
+    }
+    if (meta) {
+      meta.textContent = '';
+      var mi = document.createElement('input');
+      mi.type = 'text'; mi.className = 'task-edit'; mi.value = li._before.meta;
+      mi.setAttribute('aria-label', '설명'); mi.maxLength = 80;
+      meta.appendChild(mi);
+    }
+
+    var tools = $('.task-tools', li);
+    if (tools && tools.children.length >= 2) {
+      var ok = tools.children[0], no = tools.children[1];
+      ok.setAttribute('data-act', 'save'); ok.textContent = '저장'; ok.setAttribute('aria-label', '저장');
+      no.setAttribute('data-act', 'cancel'); no.textContent = '취소'; no.setAttribute('aria-label', '취소');
+    }
+    var first = $('.task-edit', li);
+    if (first) { try { first.focus(); } catch (e) {} }
+  }
+
+  function endEdit(li) {
+    li.classList.remove('is-editing');
+    var tools = $('.task-tools', li);
+    if (tools && tools.children.length >= 2) {
+      var ok = tools.children[0], no = tools.children[1];
+      ok.setAttribute('data-act', 'edit'); ok.textContent = '✎'; ok.setAttribute('aria-label', '할 일 수정');
+      no.setAttribute('data-act', 'del'); no.textContent = '✕'; no.setAttribute('aria-label', '할 일 삭제');
+    }
+  }
+
+  function commitEdit(li) {
+    if (!li || !li.classList.contains('is-editing')) return;
+    var before = li._before || readItem(li);
+    var titleBox = $('.task-title', li), metaBox = $('.task-meta', li);
+    var ti = titleBox ? $('.task-edit', titleBox) : null;
+    var mi = metaBox ? $('.task-edit', metaBox) : null;
+    var title = (ti ? ti.value : before.title || '').replace(/\s+/g, ' ').trim();
+    var meta = (mi ? mi.value : before.meta || '').replace(/\s+/g, ' ').trim();
+
+    if (titleBox) titleBox.textContent = title || before.title || '할 일';
+    if (metaBox) metaBox.textContent = meta;
+    li._before = null;
+    endEdit(li);
+    saveList(li.closest('.tasks'));
+    updateProgress();
+  }
+
+  function cancelEdit(li) {
+    if (!li || !li.classList.contains('is-editing')) return;
+    var before = li._before || readItem(li);
+    var titleBox = $('.task-title', li), metaBox = $('.task-meta', li);
+    if (titleBox) titleBox.textContent = before.title;
+    if (metaBox) metaBox.textContent = before.meta;
+    li._before = null;
+    endEdit(li);
+  }
+
+  function updateProgress() {
+    $$('.card').forEach(function (card) {
+      var cardTasks = $$('.task', card);
+      var counter = $('[data-progress]', card);
+      if (!cardTasks.length || !counter) return;
+      var done = cardTasks.filter(function (task) {
+        var input = $('input', task);
+        return input && input.checked;
+      }).length;
+      counter.textContent = done + '/' + cardTasks.length;
+      counter.setAttribute('aria-label', cardTasks.length + '개 중 ' + done + '개 완료');
+    });
+  }
+
+  function saveList(ul) {
+    if (!ul) return;
+    var key = ul.getAttribute('data-list');
+    if (!key) return;
+    savedLists[key] = $$('.task', ul).map(readItem);
+    setSaved(LISTS_KEY, JSON.stringify(savedLists));
+  }
+
+  function buildAddForm(ul) {
+    var form = document.createElement('form');
+    form.className = 'task-add';
+    form.setAttribute('novalidate', '');
+    var input = document.createElement('input');
+    input.type = 'text'; input.className = 'task-add-input';
+    input.placeholder = '할 일 추가'; input.setAttribute('aria-label', '할 일 추가');
+    input.maxLength = 80; input.autocomplete = 'off';
+    var btn = document.createElement('button');
+    btn.type = 'submit'; btn.className = 'task-add-btn'; btn.textContent = '+ 추가';
+    form.appendChild(input); form.appendChild(btn);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = input.value.replace(/\s+/g, ' ').trim();
+      if (!text) { try { input.focus(); } catch (err) {} return; }
+      ul.appendChild(buildTask({ id: uid(), title: text, meta: '', done: false }));
+      input.value = '';
+      saveList(ul);
+      updateProgress();
+      try { input.focus(); } catch (err) {}
+    });
+
+    ul.parentNode.insertBefore(form, ul.nextSibling);
+  }
+
+  $$('.tasks').forEach(function (ul) {
+    var key = ul.getAttribute('data-list');
+    var saved = key && savedLists[key] && savedLists[key].length ? savedLists[key] : null;
+
+    if (saved) {
+      ul.textContent = '';
+      saved.forEach(function (item) { ul.appendChild(buildTask(item)); });
+    } else {
+      $$('.task', ul).forEach(function (task) {
+        var input = $('input', task);
+        var id = task.getAttribute('data-id');
+        if (!input || !id) return;
+        input.checked = Object.prototype.hasOwnProperty.call(checks, id) ? !!checks[id] : false;
+        task.classList.toggle('is-done', input.checked);
+      });
+    }
+
+    $$('.task', ul).forEach(function (task) {
+      if (!$('.task-tools', task)) task.appendChild(buildTools());
+    });
+
+    ul.addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input || input.type !== 'checkbox') return;
+      var task = input.closest('.task');
+      if (!task) return;
+      task.classList.toggle('is-done', input.checked);
+      var id = task.getAttribute('data-id');
+      if (id) { checks[id] = input.checked; setSaved(CHECK_KEY, JSON.stringify(checks)); }
+      saveList(ul);
+      updateProgress();
+    });
+
+    ul.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.task-btn') : null;
+      if (!btn || !ul.contains(btn)) return;
+      var li = btn.closest('.task');
+      if (!li) return;
+      var act = btn.getAttribute('data-act');
+      if (act === 'edit') { startEdit(li); }
+      else if (act === 'save') { commitEdit(li); }
+      else if (act === 'cancel') { cancelEdit(li); }
+      else if (act === 'del') {
+        li.parentNode.removeChild(li);
+        saveList(ul);
+        updateProgress();
+      }
+    });
+
+    ul.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (!t || !t.classList || !t.classList.contains('task-edit')) return;
+      var li = t.closest('.task');
+      if (e.key === 'Enter') { e.preventDefault(); commitEdit(li); }
+      else if (e.key === 'Escape') { e.preventDefault(); cancelEdit(li); }
+    });
+
+    buildAddForm(ul);
+  });
+
+  updateProgress();
+
+  /* ── 이름 후보 ── */
+  var NAME_KEY = 'ppk.office.name.v1';
+  var pickedName = getSaved(NAME_KEY) || '';
+  var nameButtons = $$('.name-btn');
+  var nameNote = $('#nameNote');
+
+  function paintNames() {
+    var pickedLabel = '';
+    nameButtons.forEach(function (btn) {
+      var name = btn.getAttribute('data-name');
+      var on = name === pickedName;
+      btn.classList.toggle('is-picked', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        var strong = $('b', btn);
+        pickedLabel = strong ? strong.textContent : name;
+      }
+    });
+    if (nameNote) {
+      nameNote.textContent = pickedLabel
+        ? pickedLabel + '에 마음을 표시해 뒀어요 🤍'
+        : '아직 마음에 드는 이름을 골라 두지 않았어요.';
+    }
+  }
+
+  nameButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var name = btn.getAttribute('data-name');
+      pickedName = (pickedName === name) ? '' : name;
+      setSaved(NAME_KEY, pickedName);
+      paintNames();
+    });
+  });
+  paintNames();
+
+  /* ── 메모 ── */
+  var MEMO_KEY = 'ppk.office.memo.v1';
+  var memo = $('#memo');
+  var memoStatus = $('#memoStatus');
+  var memoBtn = $('#memoSave');
+  var savedMemo = getSaved(MEMO_KEY) || '';
+
+  if (memo) memo.value = savedMemo;
+  if (memoStatus && savedMemo) memoStatus.textContent = '저장된 메모를 불러왔어요';
+
+  function timeLabel() {
+    var d = new Date();
+    var h = d.getHours();
+    var m = d.getMinutes();
+    var ampm = h < 12 ? '오전' : '오후';
+    var hh = h % 12;
+    if (hh === 0) hh = 12;
+    return ampm + ' ' + hh + ':' + (m < 10 ? '0' + m : m);
+  }
+
+  function saveMemo() {
+    if (!memo || !memoStatus) return;
+    var ok = setSaved(MEMO_KEY, memo.value);
+    memoStatus.classList.toggle('is-warn', !ok);
+    memoStatus.textContent = ok
+      ? (memo.value.trim() ? '저장됨 · ' + timeLabel() : '비워 두었어요 · ' + timeLabel())
+      : '이 브라우저에서는 자동 저장이 막혀 있어요';
+  }
+
+  if (memo) {
+    var memoTimer = null;
+    memo.addEventListener('input', function () {
+      if (memoTimer) window.clearTimeout(memoTimer);
+      memoTimer = window.setTimeout(saveMemo, 600);
+    });
+  }
+  if (memoBtn) memoBtn.addEventListener('click', saveMemo);
+})();
+</script>
+</body>
+</html>
