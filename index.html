@@ -554,6 +554,14 @@
   .cal li.is-key .cal-title{font-weight:800}
   .cal li.is-key .cal-date b{color:var(--pink)}
   .cal li.is-today .cal-title{color:var(--pink)}
+  /* 오늘·지남 상태 — 페이지를 열 때 JS가 data-date를 보고 다시 정한다 */
+  .cal li.is-today{background:#FFF4F8;border-radius:11px;box-shadow:inset 0 0 0 1px #F8DCE7}
+  .cal li.is-today .cal-date b{color:var(--pink)}
+  .cal li.is-today .cal-title{font-weight:800}
+  .cal li.is-past{opacity:.55}
+  .cal li.is-past .cal-title{font-weight:600}
+  .chip-today{background:var(--pink);color:#fff;box-shadow:0 4px 10px rgba(236,110,151,.3)}
+  .chip-past{background:#F4F1F3;color:#9C8B93}
   .cal-note{margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--ink-3)}
   .cal-note b{color:#B6577F;font-weight:700}
 
@@ -607,6 +615,7 @@
   .cal-compact .cal-title{font-size:12px;line-height:1.35}
   .cal-compact .cal-meta{font-size:10px;line-height:1.35}
   .cal-compact .chip{font-size:9px;padding:2px 5px}
+  .cal-compact li.is-today{padding:5px 7px;margin:0 -7px;border-radius:10px}
   .card-agenda .cal-note{margin-top:3px;font-size:9.5px;line-height:1.45}
 
   .foot{
@@ -713,38 +722,38 @@
           <span class="count">8</span>
         </div>
         <ul class="cal cal-compact">
-          <li>
+          <li data-date="2026-12-01">
             <div class="cal-date"><b>12.01</b><span>화</span></div>
             <div class="cal-body"><span class="cal-title">필라테스</span><span class="cal-meta">오후 1:00</span></div>
             <span class="chip chip-done">완료</span>
           </li>
-          <li class="is-today">
+          <li data-date="2026-12-02">
             <div class="cal-date"><b>12.02</b><span>수</span></div>
-            <div class="cal-body"><span class="cal-title">오늘은 일정 없음</span><span class="cal-meta">비어 있는 하루</span></div>
-            <span class="chip chip-quiet">오늘</span>
+            <div class="cal-body"><span class="cal-title">일정 없음</span><span class="cal-meta">비어 있는 하루</span></div>
           </li>
-          <li>
+          <li class="is-today" data-date="2026-12-03">
             <div class="cal-date"><b>12.03</b><span>목</span></div>
             <div class="cal-body"><span class="cal-title">필라테스</span><span class="cal-meta">오후 8:00</span></div>
+            <span class="chip chip-today">오늘</span>
           </li>
-          <li>
+          <li data-date="2026-12-04">
             <div class="cal-date"><b>12.04</b><span>금</span></div>
             <div class="cal-body"><span class="cal-title">안데르센 배송</span><span class="cal-meta">종일 · 배송 받기</span></div>
           </li>
-          <li class="is-key">
+          <li class="is-key" data-date="2026-12-04">
             <div class="cal-date"><b>12.04</b><span>금</span></div>
             <div class="cal-body"><span class="cal-title">반포124 분양가 재심의 결과</span><span class="cal-meta">오후 3:30 · 결과 알림 예약됨</span></div>
             <span class="chip chip-live">알림</span>
           </li>
-          <li>
+          <li data-date="2026-12-05">
             <div class="cal-date"><b>12.05</b><span>토</span></div>
             <div class="cal-body"><span class="cal-title">지나 결혼식</span><span class="cal-meta">오전 11:00</span></div>
           </li>
-          <li>
+          <li data-date="2026-12-06">
             <div class="cal-date"><b>12.06</b><span>일</span></div>
             <div class="cal-body"><span class="cal-title">지연 결혼식</span><span class="cal-meta">오전 11:30</span></div>
           </li>
-          <li>
+          <li data-date="2026-12-06">
             <div class="cal-date"><b>12.06</b><span>일</span></div>
             <div class="cal-body"><span class="cal-title">슬지 청모</span><span class="cal-meta">오후 6:00</span></div>
           </li>
@@ -761,35 +770,35 @@
           <span class="count">8</span>
         </div>
         <ul class="cal cal-compact">
-          <li>
+          <li data-date="2026-12-12">
             <div class="cal-date"><b>12.12</b><span>토</span></div>
             <div class="cal-body"><span class="cal-title">대학 동기 모임</span><span class="cal-meta">낮 12:00</span></div>
           </li>
-          <li class="is-key">
+          <li class="is-key" data-date="2026-12-12">
             <div class="cal-date"><b>12.12</b><span>토</span></div>
             <div class="cal-body"><span class="cal-title">도심 속 별빛산책</span><span class="cal-meta">오후 7:30 · 시립서울천문대 · <b>환불 마감 12/11 16:00</b></span></div>
           </li>
-          <li>
+          <li data-date="2026-12-13">
             <div class="cal-date"><b>12.13</b><span>일</span></div>
             <div class="cal-body"><span class="cal-title">솜이 청모</span><span class="cal-meta">오후 6:00</span></div>
           </li>
-          <li>
+          <li data-date="2026-12-17">
             <div class="cal-date"><b>12.17</b><span>목</span></div>
             <div class="cal-body"><span class="cal-title">팀 송년회</span><span class="cal-meta">오후 6:00</span></div>
           </li>
-          <li>
+          <li data-date="2026-12-18">
             <div class="cal-date"><b>12.18</b><span>금</span></div>
             <div class="cal-body"><span class="cal-title">갱신 면허증 수령</span><span class="cal-meta">종일 · 운전면허시험장</span></div>
           </li>
-          <li>
+          <li data-date="2026-12-19">
             <div class="cal-date"><b>12.19</b><span>토</span></div>
             <div class="cal-body"><span class="cal-title">미래와희망</span><span class="cal-meta">오전 10:10 · <b>백일해(Tdap) 접종 예정</b></span></div>
           </li>
-          <li>
+          <li data-start="2026-12-21" data-end="2026-12-22">
             <div class="cal-date"><b>12.21</b><span>월–화</span></div>
             <div class="cal-body"><span class="cal-title">엄마랑 망구 여행</span><span class="cal-meta">종일 · 1박 2일</span></div>
           </li>
-          <li>
+          <li data-date="2026-12-25">
             <div class="cal-date"><b>12.25</b><span>금</span></div>
             <div class="cal-body"><span class="cal-title">알레그로</span><span class="cal-meta">오후 6:00</span></div>
           </li>
@@ -1664,8 +1673,27 @@
 
   /* ── 오늘 날짜 · D-Day · 임신 주차 ── */
   var dueDate = new Date(2027, 2, 2);            /* 조정된 예정일 2027-03-02 */
-  var now = new Date();
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  /* 오늘 날짜는 기기 시간대와 상관없이 Asia/Seoul 기준으로 잡는다.
+     브리핑 날짜·D-day·일정 카드가 모두 이 날짜 하나를 쓴다. */
+  function seoulYmd(date) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(date || new Date());
+      var p = {};
+      parts.forEach(function (x) { if (x.type !== 'literal') p[x.type] = x.value; });
+      if (p.year && p.month && p.day) return { y: +p.year, m: +p.month, d: +p.day };
+    } catch (e) {}
+    var t = date || new Date();
+    return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() };
+  }
+  function ymdKey(p) {
+    return p.y + '-' + ('0' + p.m).slice(-2) + '-' + ('0' + p.d).slice(-2);
+  }
+  var seoulNow = seoulYmd(new Date());
+  var todayKey = ymdKey(seoulNow);
+  var today = new Date(seoulNow.y, seoulNow.m - 1, seoulNow.d);
   var daysLeft = Math.round((dueDate - today) / DAY);
 
   var dateEl = $('#todayDate');
@@ -1722,6 +1750,49 @@
   }
   if (pregFill) pregFill.style.width = pregPct + '%';
   if (pregFill2) pregFill2.style.width = pregPct + '%';
+
+  /* ── 일정 날짜 상태 (오늘 · 지남 · 예정) ──
+     항목마다 data-date(기간 일정은 data-start·data-end)를 두고, 열 때마다 오늘과 비교해
+     배지와 톤을 다시 정한다. 그래서 날짜가 지나면 '오늘' 배지가 다음 일정으로 알아서 넘어간다. */
+  (function () {
+    var lists = $$('.card-agenda .cal');
+    if (!lists.length) return;
+
+    function chipOf(li) { return $('.chip', li); }
+    function setChip(li, cls, text) {
+      var chip = chipOf(li);
+      if (!chip) { chip = document.createElement('span'); li.appendChild(chip); }
+      chip.className = 'chip ' + cls;
+      chip.textContent = text;
+    }
+
+    lists.forEach(function (list) {
+      $$('li', list).forEach(function (li) {
+        var start = li.getAttribute('data-start') || li.getAttribute('data-date');
+        if (!start) return;
+        var end = li.getAttribute('data-end') || start;
+        var chip = chipOf(li);
+        var chipText = chip ? chip.textContent.replace(/\s/g, '') : '';
+
+        /* HTML에 남아 있는 '오늘' 표시는 지우고 아래에서 다시 정한다 */
+        if (chip && chipText === '오늘') { li.removeChild(chip); chip = null; chipText = ''; }
+
+        var status = todayKey < start ? 'upcoming' : (todayKey > end ? 'past' : 'today');
+        li.classList.remove('is-today', 'is-past');
+        li.setAttribute('data-status', status);
+
+        if (status === 'today') {
+          li.classList.add('is-today');
+          /* 알림·완료 같은 표시는 그대로 두고, 비어 있거나 '예정'일 때만 '오늘'로 바꾼다 */
+          if (!chip || chipText === '예정') setChip(li, 'chip-today', '오늘');
+        } else if (status === 'past') {
+          li.classList.add('is-past');
+          var isDone = !!(chip && chip.className.indexOf('chip-done') >= 0);
+          if (!isDone) setChip(li, 'chip-past', '지남');
+        }
+      });
+    });
+  })();
 
   /* ── 탭 전환 보조 ──
      탭 전환 자체는 CSS(:checked + label)가 처리하므로 JS 없이도 동작한다.
