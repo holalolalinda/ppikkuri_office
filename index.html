@@ -446,6 +446,20 @@
   .chip-live{background:var(--pink);color:#fff;box-shadow:0 4px 10px rgba(236,110,151,.3)}
   .chip-quiet{background:#F4F1F3;color:#8D7781}
 
+  /* 건강 일정 예정 ↔ 완료 토글 (버튼) */
+  .chip-toggle{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    min-width:62px;min-height:38px;padding:0 14px;
+    border:0;border-radius:9px;font-family:inherit;font-size:11px;font-weight:800;
+    line-height:1;letter-spacing:0;
+    background:#FFF2F7;color:#B6577F;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .15s ease,color .15s ease,transform .1s ease;
+  }
+  .chip-toggle.is-done{background:#EAF8F2;color:#2E8A72}
+  .chip-toggle:active{transform:scale(.95)}
+  .chip-toggle:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
   .ok-59{
     display:inline-block;vertical-align:2px;
     padding:1px 5px;border-radius:6px;
@@ -858,20 +872,20 @@
           </div>
         </div>
         <ul class="rows">
-          <li>
+          <li data-sched="health-pilates-1201">
             <span class="row-ico" aria-hidden="true">🤸‍♀️</span>
             <div class="row-main"><b>필라테스</b><small>12/01(화) 13:00</small></div>
-            <span class="chip chip-done">완료</span>
+            <button type="button" class="chip-toggle is-done" data-sched-btn aria-pressed="true">완료</button>
           </li>
-          <li>
+          <li data-sched="health-pilates-1203">
             <span class="row-ico" aria-hidden="true">🤸‍♀️</span>
             <div class="row-main"><b>필라테스</b><small>12/03(목) 20:00</small></div>
-            <span class="chip">예정</span>
+            <button type="button" class="chip-toggle" data-sched-btn aria-pressed="false">예정</button>
           </li>
-          <li>
+          <li data-sched="health-hospital-1219">
             <span class="row-ico" aria-hidden="true">🏥</span>
             <div class="row-main"><b>미래와희망</b><small>12/19(토) 10:10</small></div>
-            <span class="chip">예정</span>
+            <button type="button" class="chip-toggle" data-sched-btn aria-pressed="false">예정</button>
           </li>
         </ul>
         <p class="note">필라테스는 12/01에 마쳤고 다음은 12/03(목) 저녁이에요. 다음 진료는 12/19(토) 오전이에요.</p>
@@ -1866,6 +1880,44 @@
     window.addEventListener('resize', function () { setActive(current()); });
 
     setActive(current());
+  })();
+
+  /* ── 건강 일정 예정 ↔ 완료 토글 ──
+     항목마다 키를 따로 쓴다 — ppk.health.sched.<data-sched>.
+     저장은 사용자가 버튼을 눌렀을 때만 하고, 페이지를 열 때는 저장값을 읽어 반영만 한다
+     (기본값을 로드 시 덮어쓰지 않는다). */
+  var HEALTH_SCHED_PREFIX = 'ppk.health.sched.';
+  (function () {
+    var items = $$('[data-sched]');
+    if (!items.length) return;
+
+    function paint(btn, done) {
+      var title = btn.getAttribute('data-sched-title') || '일정';
+      btn.classList.toggle('is-done', done);
+      btn.textContent = done ? '완료' : '예정';
+      btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+      btn.setAttribute('aria-label', title + ' — ' +
+        (done ? '완료, 눌러서 예정으로 되돌리기' : '예정, 눌러서 완료로 바꾸기'));
+    }
+
+    items.forEach(function (li) {
+      var btn = $('[data-sched-btn]', li);
+      if (!btn) return;
+      var id = li.getAttribute('data-sched');
+      var titleEl = $('.row-main b', li), metaEl = $('.row-main small', li);
+      var title = ((titleEl ? titleEl.textContent : '') + ' ' + (metaEl ? metaEl.textContent : '')).replace(/\s+/g, ' ').trim();
+      btn.setAttribute('data-sched-title', title);
+
+      var saved = getSaved(HEALTH_SCHED_PREFIX + id);
+      var done = (saved === null) ? btn.classList.contains('is-done') : (saved === 'done');
+      paint(btn, done);
+
+      btn.addEventListener('click', function () {
+        var next = !btn.classList.contains('is-done');
+        paint(btn, next);
+        setSaved(HEALTH_SCHED_PREFIX + id, next ? 'done' : 'planned');
+      });
+    });
   })();
 
   /* ── 체크리스트 (localStorage) ──
