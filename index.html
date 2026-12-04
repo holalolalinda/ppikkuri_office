@@ -1220,42 +1220,90 @@
         <p class="tip">책 제목을 넣고, 지은이는 ✎로 덧붙이면 돼요. 다 읽은 책은 체크해 두세요.</p>
       </article>
 
-      <article class="card card-wide">
+            <article class="card card-wide">
         <div class="card-head">
-          <span class="card-ico" aria-hidden="true">🧸</span>
+          <span class="card-ico" aria-hidden="true">🛏️</span>
           <div>
-            <h3>아기방 가구 배치</h3>
-            <p class="card-sub">좌측 상단 침실(확장) · 실측 가용 333 × 246cm</p>
+            <h3>아기방 준비 체크리스트</h3>
+            <p class="card-sub">역삼래미안 실측 333 × 246cm · 붙박이장 64cm 기준</p>
           </div>
-          <span class="chip chip-warm">검토 중</span>
+          <span class="count" data-progress>0/8</span>
         </div>
-        <ul class="rows">
-          <li>
-            <span class="row-ico" aria-hidden="true">🛏️</span>
-            <div class="row-main"><b>안데르센 솔라 데이베드</b><small>SS 120 × 212cm · 이지도어 180도</small></div>
+        <ul class="tasks" data-list="baby-room" data-add-label="준비 항목 추가">
+          <li class="task" data-id="baby-room-bed">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">안데르센 솔라 데이베드</span>
+                <span class="task-meta">120 × 212cm · 매트리스·방수패드 포함</span>
+              </span>
+            </label>
           </li>
-          <li>
-            <span class="row-ico" aria-hidden="true">🗄️</span>
-            <div class="row-main"><b>한샘 샘키즈 수납장 1305</b><small>127.7 × 33.5cm · 붙박이장 문 반경 50cm에 맞춤</small></div>
+          <li class="task" data-id="baby-room-shelf">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">한샘 샘키즈 수납장</span>
+                <span class="task-meta">870 또는 1305 · 기저귀·옷 수납</span>
+              </span>
+            </label>
           </li>
-          <li>
-            <span class="row-ico" aria-hidden="true">📐</span>
-            <div class="row-main"><b>배치도 v4 · 1안 추천</b><small>창가 15cm 띄움 → 붙박이장 앞 106cm(여유 87) · 통로 92.5cm</small></div>
+          <li class="task" data-id="baby-room-curtain">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">암막 커튼 / 블라인드</span>
+                <span class="task-meta">창가 실측 후 설치 · 낮잠용</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="baby-room-changing">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">기저귀 갈이대 / 3단 트롤리</span>
+                <span class="task-meta">위쪽 좌측 140 × 112cm 공간</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="baby-room-nursing">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">수유의자 &amp; 수유등(협탁)</span>
+                <span class="task-meta">밤중 수유 동선</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="baby-room-air">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">가습기 · 공기청정기 · 온습도계</span>
+                <span class="task-meta">적정 20~22℃ · 50~60%</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="baby-room-bedding">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">아기 침구 세트</span>
+                <span class="task-meta">이불·베개·데이베드 패드</span>
+              </span>
+            </label>
+          </li>
+          <li class="task" data-id="baby-room-safety">
+            <label>
+              <input type="checkbox">
+              <span class="task-body">
+                <span class="task-title">안전 용품</span>
+                <span class="task-meta">문 스토퍼·콘센트 커버·에어컨 바람막이</span>
+              </span>
+            </label>
           </li>
         </ul>
-        <div class="plan-figs">
-          <figure class="layout-fig plan-fig">
-            <figcaption class="plan-cap"><span class="plan-tag">1안</span> 추천 · 침대는 아래 창가, 수납은 위 벽</figcaption>
-            <img class="zoomable" src="baby-room-plan1.png" alt="1안 배치도 v4 — 실측 가용 333 × 246cm, 솔라 데이베드를 아래 창가에서 15cm 띄우고 샘키즈 1305는 위 벽에 붙박이장 문 반경 50cm에 맞춤, 붙박이장 앞 106cm·가운데 통로 92.5cm·위쪽 수유의자와 기저귀 갈이대 140 × 112cm" width="2010" height="1650" tabindex="0" role="button" aria-label="1안 배치도 확대해서 보기">
-            <p class="plan-note">붙박이장 앞 106cm(문 반경 여유 87cm) · 통로 92.5cm · 에어컨 직풍은 침대 머리 쪽 사각지대</p>
-          </figure>
-          <figure class="layout-fig plan-fig">
-            <figcaption class="plan-cap"><span class="plan-tag plan-tag-alt">2안</span> 대안 · 위쪽 벽에 침대, 붙박이장 앞 50cm 띄움</figcaption>
-            <img class="zoomable" src="baby-room-plan2.png" alt="2안 배치도 v4 — 솔라 데이베드를 위쪽 벽에 두고 붙박이장 문 반경 50cm만 띄움, 좌측 창가 71cm·가운데 통로 92.5cm, 아래쪽 샘키즈(높이 114cm)가 에어컨 앞을 가림" width="2010" height="1650" tabindex="0" role="button" aria-label="2안 배치도 확대해서 보기">
-            <p class="plan-note">좌측 창가 71cm(트롤리·협탁 정도) · 통로 92.5cm · 아래쪽 샘키즈가 에어컨 앞을 가림</p>
-          </figure>
-        </div>
-        <p class="tip">실측 가용 333 × 246cm · 붙박이장 깊이 64cm(문 열림 반경 50cm) · 방문 반경 83cm · 좌측 하단은 벽걸이 에어컨이에요. 2안은 아래쪽 샘키즈(높이 114cm)가 에어컨 앞을 가려 바람·필터 청소에 불리해요. 남은 건 가구 주문과 최종 배치 확정이에요.</p>
+        <p class="tip">실측 가용 333 × 246cm · 붙박이장 깊이 64cm(문 열림 반경 50cm) · 방문 반경 83cm · 좌측 하단은 벽걸이 에어컨이에요. 1안(침대는 아래 창가에서 15cm 띄움, 샘키즈는 위 벽) 기준으로 주문하면 통로 92.5cm가 남아요. 항목은 ✎로 고치고 + 추가로 더 넣을 수 있어요.</p>
       </article>
 
       <article class="card">
